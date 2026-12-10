@@ -53,4 +53,13 @@ declare module '@flex-development/docmark-util-types' {
     unexpectedValue: 'unexpectedValue'
     valueSeparator: 'valueSeparator'
   }
+
+  interface Token {
+    /**
+     * The value of the token.
+     *
+     * @internal
+     */
+    value?: string | null | undefined
+  }
 }

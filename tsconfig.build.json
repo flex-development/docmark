@@ -6,7 +6,6 @@
     "customConditions": ["docmark"],
     "declarationMap": false,
     "noEmitOnError": true,
-    "rewriteRelativeImportExtensions": true,
     "sourceMap": false,
     "target": "es2025"
   },
@@ -17,6 +16,9 @@
   "references": [
     {
       "path": "packages/docmark/tsconfig.build.json"
+    },
+    {
+      "path": "examples/jaymark/tsconfig.build.json"
     }
   ]
 }

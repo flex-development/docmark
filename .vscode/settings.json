@@ -51,6 +51,7 @@
     "rewrap.wrappingColumn": 120
   },
   "[plaintext]": {
+    "files.insertFinalNewline": false,
     "files.trimTrailingWhitespace": false
   },
   "[shellscript]": {

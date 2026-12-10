@@ -250,11 +250,11 @@ function initializeFactory(
       // merge adjacent `data` events.
       while (++index <= events.length) {
         if (enter === undefined) {
-          if (events[index] && events[index]![1].type === tt.data) {
+          if (events[index]?.[1].type === tt.data) {
             enter = index
             index++
           }
-        } else if (!events[index] || events[index]![1].type !== tt.data) {
+        } else if (events[index]?.[1].type !== tt.data) {
           // do nothing if there is one data token.
           if (index !== enter + 2) {
             events[enter]![1].end = events[index - 1]![1].end

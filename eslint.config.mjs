@@ -22,7 +22,9 @@ const config = [
     files: ['**/*.+(cjs|cts|js|jsx|mjs|mts|ts|tsx)'],
     languageOptions: {
       parserOptions: {
-        project: pathe.resolve('tsconfig.eslint.json')
+        project: false,
+        projectService: true,
+        tsconfigRootDir: pathe.cwd()
       }
     },
     rules: {
@@ -47,6 +49,12 @@ const config = [
     ],
     rules: {
       'unicorn/no-this-assignment': 0
+    }
+  },
+  {
+    files: ['dprint/shfmt.mts'],
+    rules: {
+      '@typescript-eslint/no-misused-promises': 0
     }
   },
   {

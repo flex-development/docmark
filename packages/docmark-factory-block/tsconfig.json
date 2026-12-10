@@ -1,0 +1,28 @@
+{
+  "compilerOptions": {
+    "composite": true,
+    "noEmit": false,
+    "outDir": "dist"
+  },
+  "exclude": ["dist/", "node_modules/"],
+  "extends": "../../tsconfig.json",
+  "files": ["typings/@flex-development/docmark-util-types/index.d.mts"],
+  "include": ["**/*.mts"],
+  "references": [
+    {
+      "path": "../docmark-factory-markers/tsconfig.json"
+    },
+    {
+      "path": "../docmark-factory-space/tsconfig.json"
+    },
+    {
+      "path": "../docmark-grammar/tsconfig.json"
+    },
+    {
+      "path": "../docmark-util-symbol/tsconfig.json"
+    },
+    {
+      "path": "../docmark-util-types/tsconfig.json"
+    }
+  ]
+}

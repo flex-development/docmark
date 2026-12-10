@@ -1,5 +1,5 @@
 /**
- * @file Plugins - chaiEach
+ * @file Plugins - each
  * @module tests/plugins/chai/each
  */
 
@@ -12,9 +12,9 @@ export default plugin
  * @see {@linkcode Chai.ChaiUtils}
  *
  * @param {ChaiStatic} chai
- *  `chai` export
+ *  The `chai` module
  * @param {Chai.ChaiUtils} utils
- *  `chai` utilities
+ *  The `chai` utilities module
  * @return {undefined}
  */
 function plugin(chai: Chai.ChaiStatic, utils: Chai.ChaiUtils): undefined {
@@ -35,7 +35,7 @@ function plugin(chai: Chai.ChaiStatic, utils: Chai.ChaiUtils): undefined {
 
     new chai.Assertion(object).satisfies(list)
 
-    for (const item of object as List) {
+    for (const item of object as ReadonlySet<unknown> | readonly unknown[]) {
       /**
        * Assertion for list item.
        *
@@ -51,24 +51,21 @@ function plugin(chai: Chai.ChaiStatic, utils: Chai.ChaiUtils): undefined {
 
     return void undefined
   }
+}
 
-  /**
-   * @this {void}
-   *
-   * @param {unknown} thing
-   *  The value to check
-   * @return {thing is List}
-   *  `true` if `thing` is an array or set
-   */
-  function list(this: void, thing: unknown): thing is List {
-    return Array.isArray(thing) || thing instanceof Set
-  }
-
-  /**
-   * A list.
-   *
-   * @template {any} [T=unknown]
-   *  The list item type
-   */
-  type List<T = unknown> = ReadonlySet<T> | Set<T> | T[] | readonly T[]
+/**
+ * Check if `thing` is a list.
+ *
+ * @this {void}
+ *
+ * @param {unknown} thing
+ *  The value to check
+ * @return {thing is ReadonlyArray<unknown> | ReadonlySet<unknown>}
+ *  Whether `thing` is an array or set
+ */
+function list(
+  this: void,
+  thing: unknown
+): thing is ReadonlySet<unknown> | readonly unknown[] {
+  return Array.isArray(thing) || thing instanceof Set
 }
