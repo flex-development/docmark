@@ -2,6 +2,7 @@
 
 exports[`e2e:docmark-factory-markers > should expose public api 1`] = `
 [
+  "default",
   "factoryMarkers",
 ]
 `;

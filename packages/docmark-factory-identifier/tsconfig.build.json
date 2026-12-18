@@ -6,7 +6,7 @@
     "rootDir": "src"
   },
   "extends": "../../tsconfig.build.json",
-  "files": [],
+  "files": ["typings/@flex-development/mark/parse/index.d.mts"],
   "include": ["src/**/**.mts"],
   "references": [
     {

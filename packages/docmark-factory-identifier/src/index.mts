@@ -3,4 +3,4 @@
  * @module docmark-factory-identifier
  */
 
-export { default as factoryIdentifier } from './factory.mts'
+export { default, default as factoryIdentifier } from './factory.mts'

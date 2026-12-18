@@ -12,7 +12,7 @@ import type {
   State,
   TokenizeContext
 } from '@flex-development/docmark-util-types'
-import { bos, eol, eos } from '@flex-development/mark-util-character'
+import { bos, eos } from '@flex-development/mark-util-character'
 import { ok as assert } from 'devlop'
 import region from './region.mts'
 
@@ -72,7 +72,7 @@ function exitSummary(this: TokenizeContext, effects: Effects): undefined {
  *  Whether `code` can precede a comment summary
  */
 function previousSummary(this: TokenizeContext, code: Code): boolean {
-  return bos(code) || eol(code)
+  return bos(code) || this.eol(code)
 }
 
 /**
@@ -155,7 +155,7 @@ function tokenizeSummary(
   function startSummary(this: void, code: Code): State | undefined {
     assert(self.containerState, 'expected `containerState` inside region')
     assert(!self.parser.atBlankLine, 'did not expect blank line')
-    assert(!eol(code), 'did not expect line ending')
+    assert(!self.eol(code), 'did not expect line ending')
     assert(!eos(code), 'did not expect end of stream')
 
     // summary already started.

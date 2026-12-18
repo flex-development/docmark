@@ -66,7 +66,7 @@ function previousTagName(this: TokenizeContext, code: Code): boolean {
 
   // inline tag construct checking for tag name.
   if (tail?.[0] === ev.enter && tail[1].type === tt.inlineTag) {
-    return code === codes.leftCurlyBrace
+    return code === codes.leftCurlyBracket
   }
 
   // block tag construct checking for tag name.
@@ -143,7 +143,7 @@ function tokenizeTagName(
    */
   function startTagName(this: void, code: Code): State | undefined {
     // cannot start a tag name.
-    if (code !== codes.atSign) return nok(code)
+    if (code !== codes.at) return nok(code)
 
     // previous code cannot precede a tag name.
     if (self.noPrevious && !previousTagName.call(self, self.previous)) {

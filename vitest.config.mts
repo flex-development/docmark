@@ -6,15 +6,9 @@
 
 import Notifier from '#tests/reporters/notifier'
 import { listExamples, listPackages, type Workspace } from '#utils/workspaces'
-import {
-  lookupPackageScope,
-  resolveModule,
-  toUrl
-} from '@flex-development/mlly'
 import pathe from '@flex-development/pathe'
 import { ok } from 'devlop'
 import ci from 'is-ci'
-import type { PluginContext, ResolveIdResult } from 'rolldown'
 import type { LabelColor } from 'vitest'
 import {
   defineConfig,
@@ -53,59 +47,6 @@ function config(this: void, env: ConfigEnv): ViteUserConfig {
   const projects: readonly Workspace[] = [...listPackages(), ...listExamples()]
 
   return {
-    plugins: [
-      {
-        enforce: 'pre',
-        name: 'resolve:docmark',
-
-        /**
-         * Resolve the module id of a workspace package.
-         *
-         * @this {PluginContext}
-         *
-         * @param {string} id
-         *  The module id to resolve
-         * @param {string | undefined} parent
-         *  The path to the importing (parent) module
-         * @return {ResolveIdResult}
-         *  The resolution result
-         */
-        resolveId(
-          this: PluginContext,
-          id: string,
-          parent: string | undefined
-        ): ResolveIdResult {
-          if (parent && id.startsWith('@flex-development/docmark')) {
-            /**
-             * The resolved module URL.
-             *
-             * @const {URL} url
-             */
-            const url: URL = resolveModule(id, toUrl(parent), {
-              // @ts-expect-error valid conditions (2322).
-              conditions: tsconfig.compilerOptions.customConditions
-            })
-
-            /**
-             * The URL of the package directory.
-             *
-             * @const {URL | null} scope
-             */
-            const scope: URL | null = lookupPackageScope(url)
-
-            if (scope) {
-              return {
-                external: false,
-                id: url.pathname,
-                packageJsonPath: scope.pathname + 'package.json'
-              }
-            }
-          }
-
-          return void id
-        }
-      }
-    ],
     test: {
       allowOnly: !ci,
       chaiConfig: {
@@ -124,11 +65,11 @@ function config(this: void, env: ConfigEnv): ViteUserConfig {
           '**/__tests__/',
           '**/interfaces/',
           '**/types/',
-          'examples/',
+          'examples/*-extension-*/src/**',
           'packages/docmark-util-types/'
         ],
         ignoreClassMethods: [],
-        include: ['packages/**/src/**/*.mts'],
+        include: ['examples/**/src/**/*.mts', 'packages/**/src/**/*.mts'],
         provider: 'v8',
         reportOnFailure: !ci,
         reporter: env.mode === 'reports'
@@ -179,7 +120,6 @@ function config(this: void, env: ConfigEnv): ViteUserConfig {
               mode: env.mode,
               resolve: {
                 conditions: customConditions,
-                preserveSymlinks: true,
                 tsconfigPaths: true
               },
               root,
@@ -255,7 +195,6 @@ function config(this: void, env: ConfigEnv): ViteUserConfig {
               : env.mode,
             resolve: {
               conditions,
-              preserveSymlinks: true,
               tsconfigPaths: true
             },
             root,

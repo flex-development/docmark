@@ -118,7 +118,7 @@ function tokenizeInlineTag(
    *  The next state
    */
   function inlineTagStart(this: void, code: Code): State | undefined {
-    if (code !== codes.leftCurlyBrace) return nok(code)
+    if (code !== codes.leftCurlyBracket) return nok(code)
     if (!previousInlineTag.call(self, self.previous)) return nok(code)
 
     effects.enter(tt.inlineTag)
@@ -197,7 +197,7 @@ function tokenizeInlineTag(
    *  The next state
    */
   function beforeText(this: void, code: Code): State | undefined {
-    if (code === codes.rightCurlyBrace && self.previous !== codes.backslash) {
+    if (code === codes.rightCurlyBracket && self.previous !== codes.backslash) {
       effects.enter(tt.inlineTagMarker, { _close: true })
       effects.consume(code)
       effects.exit(tt.inlineTagMarker)
@@ -239,7 +239,7 @@ function tokenizeInlineTag(
    *  The next state
    */
   function insideText(this: void, code: Code): State | undefined {
-    if (code === codes.rightCurlyBrace && self.previous !== codes.backslash) {
+    if (code === codes.rightCurlyBracket && self.previous !== codes.backslash) {
       effects.exit(tt.chunkString)
       effects.exit(tt.inlineTagText)
 

@@ -12,6 +12,7 @@
     ".git/",
     ".husky/_/",
     ".yarn/",
+    "examples/jaymark/__fixtures__/**/*.json5",
     "node_modules/",
     "yarn.lock"
   ],

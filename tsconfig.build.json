@@ -18,6 +18,12 @@
       "path": "packages/docmark/tsconfig.build.json"
     },
     {
+      "path": "examples/docmark-extension-sass/tsconfig.build.json"
+    },
+    {
+      "path": "examples/docmark-extension-typescript/tsconfig.build.json"
+    },
+    {
       "path": "examples/jaymark/tsconfig.build.json"
     }
   ]

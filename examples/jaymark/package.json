@@ -8,9 +8,15 @@
   "repository": {
     "directory": "examples/jaymark",
     "type": "git",
-    "url": "git+https://github.com/flex-development/jaymark.git"
+    "url": "git+https://github.com/flex-development/docmark.git"
   },
-  "bugs": "https://github.com/flex-development/jaymark/issues",
+  "bugs": "https://github.com/flex-development/docmark/issues",
+  "funding": [
+    {
+      "type": "GitHub Sponsors",
+      "url": "https://github.com/sponsors/flex-development"
+    }
+  ],
   "author": {
     "name": "Lexus Drumgold",
     "url": "https://github.com/unicornware"
@@ -19,14 +25,12 @@
     "access": "public",
     "diff-dst-prefix": "jaymark",
     "diff-src-prefix": "jaymark",
-    "directory": "./",
-    "executableFiles": [],
     "node-options": null,
     "pack-destination": ".",
     "parseable": true,
     "prefer-dedupe": true,
     "provenance": true,
-    "tag-version-prefix": ""
+    "tag-version-prefix": "jaymark@"
   },
   "type": "module",
   "files": [
@@ -39,33 +43,38 @@
       "docmark": "./src/index.mts",
       "default": "./dist/index.mjs"
     },
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./symbol": {
+      "docmark": "./src/symbol/index.mts",
+      "default": "./dist/symbol/index.mjs"
+    }
   },
   "imports": {
-    "#fixtures/*": "./__fixtures__/*.mts",
+    "#constructs/*": {
+      "docmark": "./src/constructs/*.mts",
+      "default": "./dist/constructs/*.mjs"
+    },
     "#tests/*": "./__tests__/*.mts"
   },
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.mts",
-  "scripts": {
-    "attw": "tsc --build tsconfig.build.json --clean --dry && tsc --build tsconfig.build.json --clean && tsc --build tsconfig.build.json --verbose"
-  },
   "dependencies": {
     "@flex-development/docmark": "workspace:1.0.0-alpha.24",
     "@flex-development/docmark-extension-tags": "workspace:*",
     "@flex-development/docmark-factory-block": "workspace:1.0.0-alpha.15",
+    "@flex-development/docmark-factory-identifier": "workspace:1.0.0-alpha.14",
     "@flex-development/docmark-factory-line": "workspace:1.0.0-alpha.18",
+    "@flex-development/docmark-factory-markers": "workspace:1.0.0-alpha.22",
     "@flex-development/docmark-factory-space": "workspace:1.0.0-alpha.22",
     "@flex-development/docmark-grammar": "workspace:1.0.0-alpha.22",
     "@flex-development/docmark-util-combine-extensions": "workspace:1.0.0-alpha.22",
     "@flex-development/docmark-util-symbol": "workspace:1.0.0-alpha.13",
     "@flex-development/docmark-util-types": "workspace:1.0.0-alpha.22",
-    "@flex-development/mark-util-character": "1.1.0",
-    "devlop": "1.1.0",
-    "vfile-message": "4.0.3"
-  },
-  "devDependencies": {
-    "@flex-development/docmark-factory-markers": "workspace:1.0.0-alpha.22"
+    "@flex-development/mark": "1.0.0-alpha.18",
+    "@flex-development/mark-record-escapes": "1.0.0-alpha.3",
+    "@flex-development/mark-util-character": "2.0.0-alpha.5",
+    "@flex-development/mark-util-chunked": "2.0.0-alpha.5",
+    "devlop": "1.1.0"
   },
   "sideEffects": false,
   "private": true

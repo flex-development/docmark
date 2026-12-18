@@ -10,9 +10,6 @@
   "include": ["**/*.mts"],
   "references": [
     {
-      "path": "../docmark-extension-tags/tsconfig.json"
-    },
-    {
       "path": "../../packages/docmark-factory-block/tsconfig.json"
     },
     {
@@ -29,6 +26,9 @@
     },
     {
       "path": "../../packages/docmark-util-types/tsconfig.json"
+    },
+    {
+      "path": "../docmark-extension-tags/tsconfig.json"
     }
   ]
 }

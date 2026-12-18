@@ -136,7 +136,7 @@ By interacting with this repository, organization, or community you agree to abi
 
 [api-subtokenize]: #subtokenizeevents
 
-[content-type]: ../docmark-util-types/src/content-type.mts
+[content-type]: ../docmark-util-types/src/types/content-type.mts
 
 [docmark]: ../../README.md
 
@@ -144,7 +144,7 @@ By interacting with this repository, organization, or community you agree to abi
 
 [esmsh]: https://esm.sh
 
-[event]: ../docmark-util-types/src/event.mts
+[event]: ../docmark-util-types/src/types/event.mts
 
 [typescript]: https://www.typescriptlang.org
 

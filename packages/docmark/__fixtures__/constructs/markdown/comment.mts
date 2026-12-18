@@ -18,8 +18,13 @@ import type {
  */
 const markdownComment: ContinuableConstruct = factory({
   markers: {
-    closer: [codes.dash, codes.dash, codes.greaterThan],
-    opener: [codes.lessThan, codes.exclamationMark, codes.dash, codes.dash]
+    closer: [codes.hyphenMinus, codes.hyphenMinus, codes.greaterThan],
+    opener: [
+      codes.lessThan,
+      codes.exclamationMark,
+      codes.hyphenMinus,
+      codes.hyphenMinus
+    ]
   }
 })
 

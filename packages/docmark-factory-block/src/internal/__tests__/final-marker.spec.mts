@@ -10,7 +10,14 @@ import testSubject from '../final-marker.mts'
 describe('unit:internal/finalMarker', () => {
   it.each<Parameters<typeof testSubject>>([
     [codes.numberSign],
-    [[codes.lessThan, codes.exclamationMark, codes.dash, codes.dash]],
+    [
+      [
+        codes.lessThan,
+        codes.exclamationMark,
+        codes.hyphenMinus,
+        codes.hyphenMinus
+      ]
+    ],
     [
       [
         { code: codes.slash },

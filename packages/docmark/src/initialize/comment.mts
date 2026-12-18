@@ -19,7 +19,7 @@ import type {
   Token,
   TokenizeContext
 } from '@flex-development/docmark-util-types'
-import { bos, eol, eos } from '@flex-development/mark-util-character'
+import { bos, eos } from '@flex-development/mark-util-character'
 import { splice } from '@flex-development/mark-util-chunked'
 import { ok as assert } from 'devlop'
 
@@ -323,7 +323,7 @@ function tokenizeComment(this: TokenizeContext, effects: Effects): State {
    */
   function start(this: void, code: Code): State | undefined {
     assert(
-      bos(self.previous) || eol(self.previous) || eos(code),
+      bos(self.previous) || self.eol(self.previous) || eos(code),
       'expected beginning of stream, beginning of line, or end of stream'
     )
 
@@ -538,12 +538,12 @@ function tokenizeComment(this: TokenizeContext, effects: Effects): State {
     if (self.containerState._closeFlow) flush()
 
     // beginning of stream or beginning of new line.
-    if (bos(self.previous) || eol(self.previous)) return start(code)
+    if (bos(self.previous) || self.eol(self.previous)) return start(code)
 
     // `tokenize` finished before a line ending.
     // capture line ending so its not mistaken for a blank markdown line.
     // no need to check for blank lines because regions cannot start on them.
-    if (eol(code)) {
+    if (self.eol(code)) {
       effects.enter(tt.lineEnding)
       effects.consume(code)
       effects.exit(tt.lineEnding)
@@ -655,15 +655,16 @@ function tokenizeComment(this: TokenizeContext, effects: Effects): State {
       then.line === now.line &&
       then.column === now.column &&
       then.offset === now.offset &&
+      then._index === now._index &&
       then._bufferIndex === now._bufferIndex &&
-      then._index === now._index
+      then._graphIndex === now._graphIndex
     ) {
       return beforeMarkdown(code)
     }
 
     // continuation construct did not consume entire line.
     // start markdown chunk from current point in the stream.
-    if (!eol(self.previous)) return beforeMarkdown(code)
+    if (!self.eol(self.previous)) return beforeMarkdown(code)
 
     // continuation construct consumed entire line.
     return start(code)
@@ -739,15 +740,21 @@ function tokenizeComment(this: TokenizeContext, effects: Effects): State {
   function markdownStart(this: void, code: Code): State | undefined {
     assert(!eos(code), 'did not expect end of stream')
 
-    // lazily initialize markdown parser.
-    markdown ??= self.parser.document(self.now())
-
-    // start markdown chunk.
-    effects.enter(tt.chunkMarkdown, {
-      _tokenizer: markdown,
+    /**
+     * The current markdown chunk.
+     *
+     * @const {Token} token
+     */
+    const token: Token = effects.enter(tt.chunkMarkdown, {
       contentType: constants.contentTypeDocument,
       previous: md
     })
+
+    // lazily initialize markdown parser.
+    markdown ??= self.parser.document(token.start)
+
+    // associate child tokenizer with chunk for postprocessing.
+    token._tokenizer = markdown
 
     return markdownContinue(code)
   }
@@ -784,7 +791,7 @@ function tokenizeComment(this: TokenizeContext, effects: Effects): State {
 
     // at the end of a line.
     // consume the current line ending and write the completed markdown chunk.
-    if (eol(code)) {
+    if (self.eol(code)) {
       effects.consume(code) // consume line ending.
       write(effects.exit(tt.chunkMarkdown)) // write completed chunk.
       return start // resume region discovery or continuation.
@@ -992,7 +999,7 @@ function tokenizeComment(this: TokenizeContext, effects: Effects): State {
     const stream: Chunk[] = self.sliceStream(token)
 
     // update blank line history after an entire line is consumed.
-    if (eol(stream.at(-1))) {
+    if (self.eol(stream.at(-1))) {
       self.parser.previousBlankLine = self.parser.atBlankLine
       self.parser.atBlankLine = null
     }
@@ -1006,10 +1013,11 @@ function tokenizeComment(this: TokenizeContext, effects: Effects): State {
     if (md) md.next = token
     md = token
 
-    // tell the `markdown` tokenizer where normalized content starts.
-    // regions can "nibble" a prefix from margins.
-    // where a logical markdown line starts is defined here.
-    if (token.previous) markdown.defineSkip(token.start)
+    // define where normalized comment content starts on a new line.
+    // chunks on the same line do not redefine the skip point.
+    if (token.previous && token.previous.start.line !== token.start.line) {
+      markdown.defineSkip(token.start)
+    }
 
     // write the chunk to the child tokenizer.
     markdown.write(stream)

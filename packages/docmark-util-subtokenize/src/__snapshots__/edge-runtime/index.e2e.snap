@@ -2,7 +2,7 @@
 
 exports[`e2e:docmark-util-subtokenize > should expose public api 1`] = `
 [
-  "subcontent",
+  "default",
   "subtokenize",
 ]
 `;

@@ -200,34 +200,34 @@ By interacting with this repository, organization, or community you agree to abi
 
 [constants]: ../docmark-util-symbol/src/constants.mts
 
-[content-type]: ../docmark-util-types/src/content-type.mts
+[content-type]: ../docmark-util-types/src/types/content-type.mts
 
 [docmark]: ../../README.md
 
-[encoding]: ../docmark-util-types/src/encoding.mts
+[encoding]: ../docmark-util-types/src/types/encoding.mts
 
 [esm]: https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c
 
 [esmsh]: https://esm.sh
 
-[event]: ../docmark-util-types/src/event.mts
+[event]: ../docmark-util-types/src/types/event.mts
 
-[file-like]: ../docmark-util-types/src/file-like.mts
+[file-like]: ../docmark-util-types/src/types/file-like.mts
 
-[parse-context]: ../docmark-util-types/src/parse-context.mts
+[parse-context]: ../docmark-util-types/src/interfaces/parse-context.mts
 
-[parse-options]: ../docmark-util-types/src/parse-options.mts
+[parse-options]: ../docmark-util-types/src/interfaces/parse-options.mts
 
-[point]: ../docmark-util-types/src/point.mts
+[point]: ../docmark-util-types/src/interfaces/point.mts
 
-[preprocess-options]: ../docmark-util-types/src/preprocess-options.mts
+[preprocess-options]: ../docmark-util-types/src/interfaces/preprocess-options.mts
 
-[preprocessor]: ../docmark-util-types/src/preprocessor.mts
+[preprocessor]: ../docmark-util-types/src/types/preprocessor.mts
 
 [types-options]: #options
 
 [typescript]: https://www.typescriptlang.org
 
-[value]: ../docmark-util-types/src/value.mts
+[value]: ../docmark-util-types/src/types/value.mts
 
 [yarn]: https://yarnpkg.com

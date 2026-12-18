@@ -138,19 +138,19 @@ By interacting with this repository, organization, or community you agree to abi
 Small primitives power larger systems.
 Support long-term stability by sponsoring Flex Development.
 
-[allow-indented-lines]: ../docmark-util-types/src/allow-indented-lines.mts
+[allow-indented-lines]: ../docmark-util-types/src/types/allow-indented-lines.mts
 
 [api-factory]: #factoryblockcommenttoptions
 
 [api-options]: #options
 
-[construct]: ../docmark-util-types/src/construct.mts
+[construct]: ../docmark-util-types/src/interfaces/construct.mts
 
-[continuable-construct]: ../docmark-util-types/src/continuable-construct.mts
+[continuable-construct]: ../docmark-util-types/src/interfaces/continuable-construct.mts
 
-[create-fields]: ../docmark-util-types/src/create-fields.mts
+[create-fields]: ../docmark-util-types/src/types/create-fields.mts
 
-[create-markers-pack]: ../docmark-util-types/src/create-markers-pack.mts
+[create-markers-pack]: ../docmark-util-types/src/types/create-markers-pack.mts
 
 [docmark]: ../../README.md
 
@@ -158,13 +158,13 @@ Support long-term stability by sponsoring Flex Development.
 
 [esmsh]: https://esm.sh
 
-[finalize-construct]: ../docmark-util-types/src/finalize-construct.mts
+[finalize-construct]: ../docmark-util-types/src/types/finalize-construct.mts
 
-[markers-pack]: ../docmark-util-types/src/markers-pack.mts
+[markers-pack]: ../docmark-util-types/src/interfaces/markers-pack.mts
 
 [semver]: https://semver.org
 
-[token-fields]: ../docmark-util-types/src/token-fields.mts
+[token-fields]: ../docmark-util-types/src/interfaces/token-fields.mts
 
 [typescript]: https://www.typescriptlang.org
 

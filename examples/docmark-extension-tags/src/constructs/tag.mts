@@ -139,7 +139,7 @@ function tokenizeTag(
    *  The next state
    */
   function startBlockTag(this: void, code: Code): State | undefined {
-    assert(code === codes.atSign, 'expected `codes.atSign`')
+    assert(code === codes.at, 'expected `codes.at`')
     effects.enter(tt.tag, { _region: true })
     return effects.attempt(tagName, afterTagName, nok)(code)
   }

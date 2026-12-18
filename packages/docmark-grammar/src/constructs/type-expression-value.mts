@@ -49,13 +49,16 @@ export default typeExpressionValue
  *  The context object used to transition the state machine
  * @param {State} ok
  *  The successful tokenization state
+ * @param {State} nok
+ *  The failed tokenization state
  * @return {State}
  *  The initial state
  */
 function tokenizeTypeExpressionValue(
   this: TokenizeContext,
   effects: Effects,
-  ok: State
+  ok: State,
+  nok: State
 ): State {
   return startTypeExpressionValue
 
@@ -80,6 +83,7 @@ function tokenizeTypeExpressionValue(
    *  The next state
    */
   function startTypeExpressionValue(this: void, code: Code): State | undefined {
+    if (eos(code)) return nok(code)
     effects.enter(tt.typeExpressionValue) // enter the value container.
     return insideValue(code) // consume until the stream ends.
   }

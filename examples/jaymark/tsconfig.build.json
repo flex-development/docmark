@@ -8,7 +8,7 @@
   "extends": "../../tsconfig.build.json",
   "files": [
     "typings/@flex-development/docmark-util-types/index.d.mts",
-    "typings/@flex-development/jaymark/index.d.mts"
+    "typings/@flex-development/mark/parse/index.d.mts"
   ],
   "include": ["src/**/**.mts"],
   "references": [
@@ -17,6 +17,9 @@
     },
     {
       "path": "../../packages/docmark-factory-block/tsconfig.build.json"
+    },
+    {
+      "path": "../../packages/docmark-factory-identifier/tsconfig.build.json"
     },
     {
       "path": "../../packages/docmark-factory-line/tsconfig.build.json"

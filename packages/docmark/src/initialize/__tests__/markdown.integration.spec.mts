@@ -3,13 +3,12 @@
  * @module docmark/initialize/tests/integration/markdown
  */
 
-import { parse, preprocess } from '@flex-development/docmark'
-import { tt } from '@flex-development/docmark-util-symbol'
+import fixSkipPositions from '#tests/utils/fix-skip-positions'
+import { parse, postprocess, preprocess } from '@flex-development/docmark'
+import { constants, tt } from '@flex-development/docmark-util-symbol'
 import type {
   Chunk,
-  FileLike,
-  ParseContext,
-  TokenizeContext
+  FileLike
 } from '@flex-development/docmark-util-types'
 import pathe from '@flex-development/pathe'
 import { ksort } from '@flex-development/tutils'
@@ -50,10 +49,12 @@ describe('integration:initialize/markdown', () => {
       file: FileLike,
       options?: mut.ParseOptions | undefined
     ): mut.Event[] {
-      return micromark.postprocess(
-        micromark.parse(options)
-          .document()
-          .write(micromark.preprocess()(file.value, undefined, true))
+      return fixSkipPositions(
+        micromark.postprocess(
+          micromark.parse(options)
+            .document()
+            .write(micromark.preprocess()(file.value, undefined, true))
+        )
       )
     }
   })
@@ -95,16 +96,16 @@ describe('integration:initialize/markdown', () => {
   ])('should parse markdown (%j,%j)', (path, options) => {
     // Arrange
     const file: FileLike = read(pathe.join(directory, path))
-    const parser: ParseContext = parse(options)
-    const context: TokenizeContext = parser.document()
-    const slice: Chunk[] = preprocess()(file, undefined, true)
-    let index: number = -1
+    const nul: boolean = false
+    const tabSize: number = constants.tabSize
+    const slice: Chunk[] = preprocess({ nul, tabSize })(file, undefined, true)
 
     // Setup
     const baseline = markdown(file, options as mut.ParseOptions)
+    let index: number = -1
 
     // Act
-    const result = context.write(slice)
+    const result = postprocess(parse(options).document().write(slice))
 
     // Expect
     expect(result).to.have.property('length', baseline.length)
@@ -125,8 +126,8 @@ describe('integration:initialize/markdown', () => {
 
       expect(event).to.eq(bEvent)
       expect(token.type).to.eq(bToken.type)
-      expect(token.start).to.eql(bToken.start)
-      expect(token.end).to.eql(bToken.end)
+      expect(token.start).to.eql({ ...bToken.start, _graphIndex: -1 })
+      expect(token.end).to.eql({ ...bToken.end, _graphIndex: -1 })
 
       if (!bToken._container && path !== 'nul.md') {
         expect(self.sliceSerialize(token)).to.eq(bSelf.sliceSerialize(bToken))
@@ -147,16 +148,15 @@ describe('integration:initialize/markdown', () => {
 
     describe.each(Object.keys(ksort(sections)))('%s', section => {
       it.each(sections[section]!)('should parse markdown (%j)', value => {
-        const parser: ParseContext = parse()
-        const context: TokenizeContext = parser.document()
-        const slice: Chunk[] = preprocess()(value, undefined, true)
-        let index: number = -1
+        const tabSize: number = constants.tabSize
+        const slice: Chunk[] = preprocess({ tabSize })(value, undefined, true)
 
         // Setup
         const baseline = markdown({ value })
+        let index: number = -1
 
         // Act
-        const result = context.write(slice)
+        const result = postprocess(parse().document().write(slice))
 
         // Expect
         expect(result).to.have.property('length', baseline.length)
@@ -177,8 +177,8 @@ describe('integration:initialize/markdown', () => {
 
           expect(event).to.eq(bEvent)
           expect(token.type).to.eq(bToken.type)
-          expect(token.start).to.eql(bToken.start)
-          expect(token.end).to.eql(bToken.end)
+          expect(token.start).to.eql({ ...bToken.start, _graphIndex: -1 })
+          expect(token.end).to.eql({ ...bToken.end, _graphIndex: -1 })
 
           if (!bToken._container) {
             const value: string = self.sliceSerialize(token)

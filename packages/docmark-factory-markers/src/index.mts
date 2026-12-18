@@ -3,4 +3,4 @@
  * @module docmark-factory-markers
  */
 
-export { default as factoryMarkers } from './factory.mts'
+export { default, default as factoryMarkers } from './factory.mts'

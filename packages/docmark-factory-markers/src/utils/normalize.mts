@@ -3,8 +3,11 @@
  * @module docmark-factory-markers/utils/normalize
  */
 
-import type { Marker, MarkerInfo } from '@flex-development/docmark-util-types'
-import type { CodeCheck } from '@flex-development/mark/parse'
+import type {
+  CodeCheck,
+  Marker,
+  MarkerInfo
+} from '@flex-development/docmark-util-types'
 
 /**
  * Normalize a marker configuration.

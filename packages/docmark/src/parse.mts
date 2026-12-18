@@ -16,9 +16,8 @@ import type {
   TokenizeContext
 } from '@flex-development/docmark-util-types'
 import { createTokenizer, type Options } from '@flex-development/mark-parser'
-import { eol } from '@flex-development/mark-util-character'
-import docmark from './extensions/docmark.mts'
 import markdown from './extensions/markdown.mts'
+import syntax from './extensions/syntax.mts'
 import comment from './initialize/comment.mts'
 import comments from './initialize/comments.mts'
 import content from './initialize/content.mts'
@@ -55,8 +54,10 @@ function parse(
    * @const {TokenizeContext} context
    */
   const context: TokenizeContext = createTokenizer({
+    break: options?.break,
+    breakcode: options?.breakcode,
     debug: options?.debug ?? 'docmark',
-    eol,
+    eol: options?.eol,
     extensions: extensions as Options['extensions'],
     finalizeContext,
     initialize: initialize as Options['initialize']
@@ -73,7 +74,7 @@ function parse(
    *  The normalized syntax extension
    */
   function extensions(this: void): NormalizedExtension {
-    return combineExtensions(docmark, markdown, options?.extensions)
+    return combineExtensions(syntax, markdown, options?.extensions)
   }
 
   /**

@@ -8,6 +8,6 @@ import { describe, expect, it } from 'vitest'
 
 describe('e2e:utils', () => {
   it('should expose public api', () => {
-    expect(testSubject).toMatchSnapshot()
+    expect(Object.keys(testSubject)).toMatchSnapshot()
   })
 })

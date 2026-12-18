@@ -9,8 +9,6 @@ import type { Event } from '@flex-development/docmark-util-types'
 /**
  * Postprocess events.
  *
- * @todo resolve object members
- *
  * @see {@linkcode Event}
  *
  * @this {void}
@@ -21,8 +19,7 @@ import type { Event } from '@flex-development/docmark-util-types'
  *  The list of changed events
  */
 function postprocess(this: void, events: Event[]): Event[] {
-  docmark.postprocess(events) // tokenize embedded subcontent.
-  return events
+  return docmark.postprocess(events)
 }
 
 export default postprocess

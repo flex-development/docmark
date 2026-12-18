@@ -3,38 +3,43 @@
  * @module examples/jaymark/extension
  */
 
-import tags from '@flex-development/docmark-extension-tags'
+import blockComment from '#constructs/comments/block.comment'
+import lineComment from '#constructs/comments/line.comment'
+import arrayExpression from '#constructs/container/array.expression'
+import objectExpression from '#constructs/container/object.expression'
+import booleanExpression from '#constructs/scalar/boolean.expression'
+import nullExpression from '#constructs/scalar/null.expression'
+import numberExpression from '#constructs/scalar/number.expression'
+import stringExpression from '#constructs/scalar/string.expression'
+import wc from '#constructs/wc'
+import { codes } from '@flex-development/docmark-util-symbol'
+import type {
+  ConstructPack,
+  NormalizedExtension
+} from '@flex-development/docmark-util-types'
+import { constants } from '@flex-development/jaymark/symbol'
 import {
-  combineExtensions
-} from '@flex-development/docmark-util-combine-extensions'
-import { codes, constants, tt } from '@flex-development/docmark-util-symbol'
-import type { NormalizedExtension } from '@flex-development/docmark-util-types'
-import arrayExpression from './constructs/array.expression.mts'
-import blockComment from './constructs/block.comment.mts'
-import booleanExpression from './constructs/boolean.expression.mts'
-import lineComment from './constructs/line.comment.mts'
-import nullExpression from './constructs/null.expression.mts'
-import numberExpression from './constructs/number.expression.mts'
-import objectExpression from './constructs/object.expression.mts'
-import stringExpression from './constructs/string.expression.mts'
+  characterEscape,
+  hexEscape,
+  nulEscape,
+  unicodeEscape
+} from '@flex-development/mark-record-escapes'
 
 /**
- * The JSONC syntax extension.
- *
- * @todo unicode escape support
- *
- * @see {@linkcode NormalizedExtension}
+ * The syntax extension.
  *
  * @const {NormalizedExtension} extension
  */
-const extension: NormalizedExtension = combineExtensions(tags, {
+const extension: NormalizedExtension = {
   [constants.contentTypeComments]: {
     [codes.slash]: [blockComment, lineComment]
   },
   [constants.contentTypeExpression]: {
     [codes.quotationMark]: stringExpression, // string
+    [codes.apostrophe]: stringExpression, // string
     [codes.plusSign]: numberExpression, // number (explicit positive)
-    [codes.dash]: numberExpression, // number (negative)
+    [codes.hyphenMinus]: numberExpression, // number (negative)
+    [codes.dot]: numberExpression, // number (float, leading decimal point)
     [codes.digit0]: numberExpression, // number
     [codes.digit1]: numberExpression, // number
     [codes.digit2]: numberExpression, // number
@@ -45,14 +50,36 @@ const extension: NormalizedExtension = combineExtensions(tags, {
     [codes.digit7]: numberExpression, // number
     [codes.digit8]: numberExpression, // number
     [codes.digit9]: numberExpression, // number
+    [codes.uppercaseI]: numberExpression, // number (Infinity)
+    [codes.uppercaseN]: numberExpression, // number (NaN)
     [codes.leftSquareBracket]: arrayExpression, // array
     [codes.lowercaseF]: booleanExpression, // false
     [codes.lowercaseN]: nullExpression, // null
     [codes.lowercaseT]: booleanExpression, // true
-    [codes.leftCurlyBrace]: objectExpression // object
+    [codes.leftCurlyBracket]: objectExpression // object
   },
-  [constants.extensionFieldDisable]: { null: [tt.summary] },
-  [constants.extensionFieldSettings]: {}
-})
+  [constants.contentTypeString]: {
+    [codes.horizontalTab]: wc,
+    [codes.carriageReturnLineFeed]: wc,
+    [codes.lineFeed]: wc,
+    [codes.carriageReturn]: wc,
+    [codes.ht]: wc,
+    [codes.vt]: wc,
+    [codes.lf]: wc,
+    [codes.ff]: wc,
+    [codes.cr]: wc,
+    [codes.space]: wc,
+    [codes.backslash]: [
+      nulEscape,
+      hexEscape,
+      unicodeEscape,
+      characterEscape
+    ] as ConstructPack,
+    [codes.nbsp]: wc,
+    [codes.ls]: wc,
+    [codes.ps]: wc,
+    null: [wc] // covers remainder of unicode `Zs` category.
+  }
+}
 
 export default extension

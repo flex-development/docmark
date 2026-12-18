@@ -77,13 +77,13 @@ Combine multiple extensions into one.
 
 ```ts
 function combineExtensions<T extends NormalizedExtension>(
-  extensions: AnyExtension | AnyExtension[] | null | undefined
+  extensions: Extension | Extension[] | null | undefined
 ): T
 ```
 
 ```ts
 function combineExtensions<T extends NormalizedExtension>(
-  ...extensions: (AnyExtension | AnyExtension[] | null | undefined)[]
+  ...extensions: (Extension | Extension[] | null | undefined)[]
 ): T
 ```
 
@@ -94,9 +94,9 @@ function combineExtensions<T extends NormalizedExtension>(
 
 #### Parameters
 
-- `extensions` ([`AnyExtension`][any-extension] | [`AnyExtension[]`][any-extension] | `null` | `undefined`)
+- `extensions` ([`Extension`][extension] | [`Extension[]`][extension] | `null` | `undefined`)
   — the extension to copy or the list of extensions to combine
-- `...extensions` ([`(AnyExtension | AnyExtension[] | null | undefined)[]`][any-extension])
+- `...extensions` ([`(Extension | Extension[] | null | undefined)[]`][extension])
   — the extensions to combine
 
 #### Returns
@@ -117,7 +117,7 @@ By interacting with this repository, organization, or community you agree to abi
 
 [api-combine-extensions]: #combineextensionstextensions
 
-[any-extension]: ../docmark-util-types/src/any-extension.mts
+[extension]: ../docmark-util-types/src/interfaces/extension.mts
 
 [docmark]: ../../README.md
 
@@ -125,7 +125,7 @@ By interacting with this repository, organization, or community you agree to abi
 
 [esmsh]: https://esm.sh
 
-[normalized-extension]: ../docmark-util-types/src/normalized-extension.mts
+[normalized-extension]: ../docmark-util-types/src/types/normalized-extension.mts
 
 [typescript]: https://www.typescriptlang.org
 

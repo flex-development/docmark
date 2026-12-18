@@ -57,14 +57,11 @@
   },
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.mts",
-  "scripts": {
-    "attw": "tsc --build tsconfig.build.json --clean --dry && tsc --build tsconfig.build.json --clean && tsc --build tsconfig.build.json --verbose"
-  },
   "dependencies": {
     "@flex-development/docmark-factory-space": "workspace:1.0.0-alpha.22",
     "@flex-development/docmark-util-symbol": "workspace:1.0.0-alpha.13",
     "@flex-development/docmark-util-types": "workspace:1.0.0-alpha.22",
-    "@flex-development/mark-util-character": "1.1.0",
+    "@flex-development/mark-util-character": "2.0.0-alpha.5",
     "devlop": "1.1.0"
   },
   "sideEffects": false

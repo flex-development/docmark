@@ -2,6 +2,8 @@
 
 exports[`unit:constants > should be constants dictionary 1`] = `
 {
+  "addConstructAfter": "after",
+  "addConstructBefore": "before",
   "attentionSideAfter": 2,
   "attentionSideBefore": 1,
   "atxHeadingOpeningFenceSizeMax": 6,

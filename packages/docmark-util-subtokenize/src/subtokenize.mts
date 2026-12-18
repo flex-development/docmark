@@ -5,8 +5,8 @@
 
 import { ev } from '@flex-development/docmark-util-symbol'
 import type { ContentType, Event } from '@flex-development/docmark-util-types'
+import { subcontent } from '@flex-development/mark-util-subtokenize'
 import { ok } from 'devlop'
-import subcontent from './subcontent.mts'
 
 export default subtokenize
 
@@ -59,21 +59,19 @@ function subtokenize(this: void, events: Event[]): boolean {
     ok(events[index], 'expected `events[index]`')
     const [event, token, self] = events[index]!
 
-    // only `enter` events can introduce embedded content.
-    if (event !== ev.enter) continue
-
-    // tokens without a content type are already fully tokenized.
-    if (!token.contentType) continue
-
-    // no registered parser.
-    if (typeof self.parser[token.contentType] === 'undefined') continue
-
     // tokenize embedded content.
-    subcontent(events, index)
-    found = true
-
-    // revisit inserted events, so child chunks are also tokenized.
-    index--
+    if (
+      // only `enter` events can introduce embedded content.
+      event === ev.enter &&
+      // tokens without a content type are already fully tokenized.
+      token.contentType &&
+      // registered parser required.
+      typeof self.parser[token.contentType] !== 'undefined'
+    ) {
+      subcontent(events, index)
+      found = true
+      index-- // revisit inserted events, so child chunks are also tokenized.
+    }
   }
 
   return !found

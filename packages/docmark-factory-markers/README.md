@@ -145,21 +145,21 @@ Support long-term stability by sponsoring Flex Development.
 
 [docmark]: ../../README.md
 
-[effects]: ../docmark-util-types/src/effects.mts
+[effects]: ../docmark-util-types/src/interfaces/effects.mts
 
 [esm]: https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c
 
 [esmsh]: https://esm.sh
 
-[marker-info]: ../docmark-util-types/src/marker-info.mts
+[marker-info]: ../docmark-util-types/src/interfaces/marker-info.mts
 
-[marker]: ../docmark-util-types/src/marker.mts
+[marker]: ../docmark-util-types/src/types/marker.mts
 
-[markers]: ../docmark-util-types/src/markers.mts
+[markers]: ../docmark-util-types/src/types/markers.mts
 
 [semver]: https://semver.org
 
-[state]: ../docmark-util-types/src/state.mts
+[state]: ../docmark-util-types/src/types/state.mts
 
 [tt]: ../docmark-util-symbol/src/tt.mts
 

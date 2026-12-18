@@ -27,7 +27,7 @@ import type {
   Token,
   TokenizeContext
 } from '@flex-development/docmark-util-types'
-import { eol, eos, whitespace } from '@flex-development/mark-util-character'
+import { eos, whitespace } from '@flex-development/mark-util-character'
 import { ok as assert } from 'devlop'
 import finalMarker from './internal/final-marker.mts'
 import firstMarker from './internal/first-marker.mts'
@@ -122,7 +122,7 @@ function factoryBlockComment<T extends ContinuableConstruct>(
    */
   const commentLinePrefix: PartialConstruct = {
     partial: true,
-    previous: eol,
+    previous: previousLineEnding,
     tokenize: tokenizeCommentLinePrefix
   }
 
@@ -136,7 +136,7 @@ function factoryBlockComment<T extends ContinuableConstruct>(
    */
   const commentLinePrefixIndented: PartialConstruct = {
     partial: true,
-    previous: eol,
+    previous: previousLineEnding,
     tokenize: tokenizeCommentLinePrefixIndented
   }
 
@@ -150,7 +150,7 @@ function factoryBlockComment<T extends ContinuableConstruct>(
    */
   const commentLinePrefixPadded: PartialConstruct = {
     partial: true,
-    previous: eol,
+    previous: previousLineEnding,
     tokenize: tokenizeCommentLinePrefixPadded
   }
 
@@ -200,6 +200,20 @@ function factoryBlockComment<T extends ContinuableConstruct>(
 
     // exit the comment container.
     return void effects.exit(tt.comment)
+  }
+
+  /**
+   * Check for a previous line ending.
+   *
+   * @this {TokenizeContext}
+   *
+   * @param {Code} code
+   *  The previous character code
+   * @return {boolean}
+   *  Whether `code` is a line ending code
+   */
+  function previousLineEnding(this: TokenizeContext, code: Code): boolean {
+    return this.eol(code)
   }
 
   /**
@@ -364,14 +378,14 @@ function factoryBlockComment<T extends ContinuableConstruct>(
       // the `commentOpener` construct captured trailing whitespace.
       // the entirety of the first line has been consumed.
       // `tokenizeBlockCommentContinuation` will take over from here.
-      if (eol(self.previous)) return ok(code)
+      if (self.eol(self.previous)) return ok(code)
 
       // capture line ending.
       // the comment container is still open.
       // `tokenizeBlockCommentContinuation` will take over from here.
       // if line ending is handled by markdown tokenizers, it will be considered
       // a blank line even though the comment opener is on this line.
-      if (eol(code)) {
+      if (self.eol(code)) {
         effects.enter(tt.lineEnding)
         effects.consume(code)
         effects.exit(tt.lineEnding)
@@ -481,7 +495,7 @@ function factoryBlockComment<T extends ContinuableConstruct>(
       // finish comment chunk after first line ending.
       // the comment container is still open.
       // `tokenizeBlockCommentContinuation` will take over from here.
-      if (eol(code)) {
+      if (self.eol(code)) {
         effects.consume(code)
         effects.exit(tt.chunkComment)
         return ok
@@ -648,7 +662,7 @@ function factoryBlockComment<T extends ContinuableConstruct>(
      *  The next state
      */
     function lineStart(this: void, code: Code): State | undefined {
-      assert(eol(self.previous), 'expected to be at beginning of line')
+      assert(self.eol(self.previous), 'expected to be at beginning of line')
 
       // comment terminated by end of stream.
       if (eos(code)) return nok(code)
@@ -817,7 +831,7 @@ function factoryBlockComment<T extends ContinuableConstruct>(
      */
     function startChunk(this: void, code: Code): State | undefined {
       assert(!self.concrete, 'did not expect concrete subcontent')
-      assert(!eol(code), 'did not expect line ending')
+      assert(!self.eol(code), 'did not expect line ending')
       assert(!eos(code), 'did not expect end of stream')
 
       // start new comment content chunk.
@@ -854,7 +868,7 @@ function factoryBlockComment<T extends ContinuableConstruct>(
 
       // finish chunk after line ending.
       // the `source` initializer will handle continuing the comment.
-      if (eol(code)) {
+      if (self.eol(code)) {
         effects.consume(code)
         effects.exit(tt.chunkComment)
         return ok
@@ -1404,7 +1418,7 @@ function factoryBlockComment<T extends ContinuableConstruct>(
      *  The next state
      */
     function prefixBefore(this: void, code: Code): State | undefined {
-      assert(eol(self.previous), 'expected to be at beginning of line')
+      assert(self.eol(self.previous), 'expected to be at beginning of line')
 
       // try starting the comment line prefix.
       // the current `code` cannot begin a comment closer.
@@ -1769,7 +1783,7 @@ function factoryBlockComment<T extends ContinuableConstruct>(
      *  The next state
      */
     function prefixBefore(this: void, code: Code): State | undefined {
-      assert(eol(self.previous), 'expected to be at beginning of line')
+      assert(self.eol(self.previous), 'expected to be at beginning of line')
       if (whitespace(code)) return prefixStart(code)
       return ok(code)
     }

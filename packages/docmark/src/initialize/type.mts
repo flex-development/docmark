@@ -1,5 +1,5 @@
 /**
- * @file Constructs - type
+ * @file Initialize - type
  * @module docmark/initialize/type
  */
 

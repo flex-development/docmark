@@ -163,9 +163,9 @@ function initializeFactory(
       /**
        * The constructs to try for {@linkcode code}.
        *
-       * @const {ConstructPack | undefined} pack
+       * @const {ConstructPack | null | undefined} pack
        */
-      const pack: ConstructPack | undefined = constructs[code]
+      const pack: ConstructPack | null | undefined = constructs[code]
 
       if (pack) {
         assert(Array.isArray(pack), 'expected list of constructs')
@@ -185,7 +185,7 @@ function initializeFactory(
            *
            * @const {Construct} item
            */
-          const item: Construct = pack[index]! as Construct
+          const item: Construct = pack[index]!
 
           if (!item.previous || item.previous.call(self, self.previous)) {
             return true
@@ -390,7 +390,8 @@ function resolveLineSuffixes(this: void, events: Event[]): Event[] {
             // eslint-disable-next-line sort-keys
             _index: data.start._index + chunkIndex,
             // eslint-disable-next-line sort-keys
-            _bufferIndex
+            _bufferIndex,
+            _graphIndex: -1
           }
 
           /**

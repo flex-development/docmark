@@ -2,14 +2,15 @@
   "compilerOptions": {
     "composite": true,
     "noEmit": false,
-    "outDir": "dist"
+    "outDir": "dist",
+    "types": ["node"]
   },
   "exclude": ["dist/", "node_modules/"],
   "extends": "../../tsconfig.json",
   "files": [
     "../../typings/chai/index.d.mts",
     "typings/@flex-development/docmark-util-types/index.d.mts",
-    "typings/@flex-development/jaymark/index.d.mts"
+    "typings/@flex-development/mark/parse/index.d.mts"
   ],
   "include": ["**/*.mts"],
   "references": [
@@ -18,6 +19,9 @@
     },
     {
       "path": "../../packages/docmark-factory-block/tsconfig.json"
+    },
+    {
+      "path": "../../packages/docmark-factory-identifier/tsconfig.json"
     },
     {
       "path": "../../packages/docmark-factory-line/tsconfig.json"

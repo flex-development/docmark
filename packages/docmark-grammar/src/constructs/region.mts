@@ -12,7 +12,7 @@ import type {
   State,
   TokenizeContext
 } from '@flex-development/docmark-util-types'
-import { bos, eol, eos } from '@flex-development/mark-util-character'
+import { bos, eos } from '@flex-development/mark-util-character'
 import { ok as assert } from 'devlop'
 
 /**
@@ -93,7 +93,7 @@ function tokenizeRegion(
     assert(self.parser.constructs.disable.null, 'expected `disable.null`')
 
     assert(
-      eos(code) || bos(self.previous) || eol(self.previous),
+      eos(code) || bos(self.previous) || self.eol(self.previous),
       'expected end of stream, beginning of stream, or beginning of line'
     )
 

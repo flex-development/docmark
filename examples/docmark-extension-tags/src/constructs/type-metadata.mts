@@ -194,7 +194,7 @@ function tokenizeTypeMetadata(
     assert(self.containerState, 'expected `containerState` inside region')
 
     // cannot start type metadata.
-    if (code !== codes.leftCurlyBrace) return nok(code)
+    if (code !== codes.leftCurlyBracket) return nok(code)
 
     // start type metadata.
     effects.enter(tt.typeMetadata, { tag: self.containerState.tag })
@@ -254,7 +254,7 @@ function tokenizeTypeMetadata(
     assert(self.containerState, 'expected `containerState` inside region')
 
     // empty type metadata.
-    if (code === codes.rightCurlyBrace) {
+    if (code === codes.rightCurlyBracket) {
       effects.enter(tt.typeMetadataMarker, { _close: true })
       effects.consume(code)
       effects.exit(tt.typeMetadataMarker)
@@ -375,14 +375,14 @@ function tokenizeTypeMetadata(
     backslashes = 0
 
     // an unescaped left curly brace begins a nested brace pair.
-    if (!escaped && code === codes.leftCurlyBrace) {
+    if (!escaped && code === codes.leftCurlyBracket) {
       depth++
       effects.consume(code)
       return insideTypeExpression
     }
 
     // an unescaped right curly brace can close the current brace pair.
-    if (!escaped && code === codes.rightCurlyBrace) {
+    if (!escaped && code === codes.rightCurlyBracket) {
       depth--
 
       // the outer brace pair is complete.

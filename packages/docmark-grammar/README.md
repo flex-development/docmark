@@ -95,7 +95,7 @@ See [`CONTRIBUTING.md`](../../CONTRIBUTING.md).
 This project has a [code of conduct](../../CODE_OF_CONDUCT.md).
 By interacting with this repository, organization, or community you agree to abide by its terms.
 
-[construct]: ../docmark-util-types/src/construct.mts
+[construct]: ../docmark-util-types/src/interfaces/construct.mts
 
 [docmark]: ../../README.md
 

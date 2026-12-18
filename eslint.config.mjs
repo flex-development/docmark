@@ -16,7 +16,10 @@ import pathe from '@flex-development/pathe'
 const config = [
   ...fldv.configs.node,
   {
-    ignores: ['examples/jaymark/__fixtures__/files/04.jsonc']
+    ignores: [
+      'examples/jaymark/__fixtures__/comments/*.json5',
+      'examples/jaymark/__fixtures__/files/empty.json5'
+    ]
   },
   {
     files: ['**/*.+(cjs|cts|js|jsx|mjs|mts|ts|tsx)'],
@@ -39,13 +42,21 @@ const config = [
     }
   },
   {
+    files: ['**/*.json5'],
+    rules: {
+      'jsonc/no-hexadecimal-numeric-literals': 0,
+      'jsonc/no-infinity': 0,
+      'jsonc/no-nan': 0,
+      'jsonc/no-plus-sign': 0,
+      'jsonc/no-sparse-arrays': 0,
+      'jsonc/valid-json-number': 0
+    }
+  },
+  {
     files: [
-      'examples/**/src/{constructs,initialize}/*.mts',
-      'packages/docmark-factory-block/src/factory.mts',
-      'packages/docmark-factory-line/src/factory.mts',
-      'packages/docmark-grammar/**/*.mts',
-      'packages/docmark/**/constructs/*.mts',
-      'packages/docmark/src/initialize/*.mts'
+      '{examples,packages}/**/src/**/{constructs,initialize}/**/*.mts',
+      '{examples,packages}/**/src/factory.mts',
+      'packages/docmark-grammar/**/*.mts'
     ],
     rules: {
       'unicorn/no-this-assignment': 0
@@ -64,16 +75,13 @@ const config = [
     }
   },
   {
-    files: [
-      'packages/docmark-util-types/src/__tests__/encoding-map.spec-d.mts',
-      'packages/docmark-util-types/src/encoding-map.mts'
-    ],
+    files: ['packages/docmark-util-types/src/interfaces/**/encoding-map.*mts'],
     rules: {
       'unicorn/text-encoding-identifier-case': 0
     }
   },
   {
-    files: ['packages/docmark-util-types/src/preprocessor.mts'],
+    files: ['packages/docmark-util-types/src/types/preprocessor.mts'],
     rules: {
       'jsdoc/valid-types': 0
     }

@@ -3,4 +3,5 @@
  * @module docmark-factory-space
  */
 
-export { default as factorySpace } from './factory.mts'
+export { default, default as factorySpace } from './factory.mts'
+export type * from './interfaces/index.mts'

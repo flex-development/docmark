@@ -1,62 +1,91 @@
 import type { ConstructRecord } from '@flex-development/docmark-util-types'
-import type { Options } from '@flex-development/jaymark'
+import type { ContainerPhase } from '@flex-development/jaymark'
 
 declare module '@flex-development/docmark-util-types' {
   interface ContainerState {
     /**
-     * For array expressions, the current array nesting depth.
-     *
-     * The first array expression marker in the content establishes a nesting
-     * depth of one. Nested left square brackets increase the depth, while right
-     * square brackets decrease it.\
-     * An array expression closes when the depth returns to zero.
+     * Whether syntax is malformed.
      */
-    arrays?: number | undefined
+    malformed?: boolean | null | undefined
 
     /**
-     * For object expressions, the current object nesting depth.
+     * The object member stack.
      *
-     * The first object expression marker in the content establishes a nesting
-     * depth of one. Nested left curly braces increase the depth, while right
-     * curly braces decrease it.\
-     * An object expression closes when the depth returns to zero.
+     * Each item is a tuple where the first value is the original `exit` event
+     * index of the object member, the second value is the object member token,
+     * and the last value is the persistent state of the member's field value.
+     *
+     * @see {@linkcode Token}
      */
-    objects?: number | undefined
+    members?: [number, Token, ContainerState?][] | undefined
+
+    /**
+     * The current container expression phase.
+     *
+     * @see {@linkcode ContainerPhase}
+     */
+    phase?: ContainerPhase
+
+    /**
+     * For array expressions, whether a sparse element was encountered.
+     */
+    sparse?: boolean | null | undefined
   }
 
   interface Extension {
-    expression?: ConstructRecord | undefined
-  }
-
-  interface ParseContext {
     /**
-     * Whether a comment is not allowed.
+     * The record of constructs to try at the `expression` level.
+     *
+     * @see {@linkcode ConstructRecord}
      */
-    skipComment?: boolean | undefined
-  }
-
-  interface Settings {
-    json?: Options | null | undefined
+    expression?: ConstructRecord | undefined
   }
 
   interface TokenTypeMap {
     arrayExpression: 'arrayExpression'
     arrayMarker: 'arrayMarker'
     booleanExpression: 'booleanExpression'
+    escapeMarker: 'escapeMarker'
     fieldSeparator: 'fieldSeparator'
+    hexEscape: 'hexEscape'
+    hexEscapeValue: 'hexEscapeValue'
+    identifier: 'identifier'
+    nulEscape: 'nulEscape'
+    nulEscapeValue: 'nulEscapeValue'
     nullExpression: 'nullExpression'
     numberExpression: 'numberExpression'
     objectExpression: 'objectExpression'
     objectMarker: 'objectMarker'
+    objectMember: 'objectMember'
+    operand: 'operand'
+    signOperator: 'signOperator'
     stringExpression: 'stringExpression'
     stringMarker: 'stringMarker'
     unexpectedValue: 'unexpectedValue'
+    unicodeEscape: 'unicodeEscape'
+    unicodeEscapeValue: 'unicodeEscapeValue'
+    unsignedNumber: 'unsignedNumber'
     valueSeparator: 'valueSeparator'
   }
 
   interface Token {
     /**
-     * The value of the token.
+     * Whether syntax is malformed.
+     */
+    malformed?: boolean | null | undefined
+
+    /**
+     * For array expressions, whether a sparse element was encountered.
+     */
+    sparse?: boolean | null | undefined
+
+    /**
+     * For value separators, whether the separator is trailing.
+     */
+    trailing?: boolean | null | undefined
+
+    /**
+     * The string value of the token.
      *
      * @internal
      */

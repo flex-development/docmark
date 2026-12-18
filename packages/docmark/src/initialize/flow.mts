@@ -9,12 +9,13 @@ import { blankLine } from '@flex-development/docmark-grammar'
 import { tt } from '@flex-development/docmark-util-symbol'
 import type {
   Code,
+  Construct,
   Effects,
   InitialConstruct,
   State,
   TokenizeContext
 } from '@flex-development/docmark-util-types'
-import { eol, eos } from '@flex-development/mark-util-character'
+import { eos } from '@flex-development/mark-util-character'
 import { ok as assert } from 'devlop'
 import * as commonmark from 'micromark-core-commonmark'
 
@@ -102,7 +103,10 @@ function tokenizeFlow(this: TokenizeContext, effects: Effects): State {
    *  The next state
    */
   function noFlow(this: void, code: Code): State | undefined {
-    return effects.attempt(commonmark.content, afterFlow)(code)
+    return effects.attempt(
+      commonmark.content as unknown as Construct,
+      afterFlow
+    )(code)
   }
 
   /**
@@ -115,7 +119,7 @@ function tokenizeFlow(this: TokenizeContext, effects: Effects): State {
    */
   function atBlankEnding(this: void, code: Code): State | undefined {
     if (eos(code)) return void effects.consume(code)
-    assert(eol(code), 'expected eol')
+    assert(self.eol(code), 'expected eol')
 
     effects.enter(tt.lineEndingBlank)
     effects.consume(code)
@@ -135,7 +139,7 @@ function tokenizeFlow(this: TokenizeContext, effects: Effects): State {
    */
   function afterFlow(this: void, code: Code): State | undefined {
     if (eos(code)) return void effects.consume(code)
-    assert(eol(code), 'expected eol')
+    assert(self.eol(code), 'expected eol')
 
     effects.enter(tt.lineEnding)
     effects.consume(code)

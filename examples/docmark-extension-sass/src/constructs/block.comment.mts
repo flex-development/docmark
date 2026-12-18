@@ -47,15 +47,12 @@ const blockComment: ContinuableConstruct = factoryBlockComment({
    */
   markers(this: TokenizeContext): MarkersPack {
     return {
-      closer: [
-        { code: codes.asterisk, type: null },
-        { code: codes.slash, type: null }
-      ],
+      closer: [codes.asterisk, codes.slash],
       line: codes.asterisk,
       opener: [
-        { code: codes.slash, type: null },
-        { code: codes.asterisk, type: null },
-        { code: codes.asterisk, optional: true, type: null }
+        codes.slash,
+        codes.asterisk,
+        { code: codes.asterisk, optional: true }
       ]
     }
   }

@@ -10,6 +10,12 @@
   "include": ["**/*.mts"],
   "references": [
     {
+      "path": "../docmark-grammar/tsconfig.json"
+    },
+    {
+      "path": "../docmark-util-symbol/tsconfig.json"
+    },
+    {
       "path": "../docmark-util-types/tsconfig.json"
     }
   ]

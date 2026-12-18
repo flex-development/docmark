@@ -116,7 +116,7 @@ Support long-term stability by sponsoring Flex Development.
 
 [docmark]: ../../README.md
 
-[effects]: ../docmark-util-types/src/effects.mts
+[effects]: ../docmark-util-types/src/interfaces/effects.mts
 
 [esm]: https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c
 
@@ -124,9 +124,9 @@ Support long-term stability by sponsoring Flex Development.
 
 [semver]: https://semver.org
 
-[state]: ../docmark-util-types/src/state.mts
+[state]: ../docmark-util-types/src/types/state.mts
 
-[token-type]: ../docmark-util-types/src/token-type.mts
+[token-type]: ../docmark-util-types/src/types/token-type.mts
 
 [typescript]: https://www.typescriptlang.org
 

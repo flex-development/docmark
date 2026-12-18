@@ -5,7 +5,12 @@
 
 import { factoryMarkers } from '@flex-development/docmark-factory-markers'
 import { factorySpace } from '@flex-development/docmark-factory-space'
-import { codes, kind, tt } from '@flex-development/docmark-util-symbol'
+import {
+  codes,
+  constants,
+  kind,
+  tt
+} from '@flex-development/docmark-util-symbol'
 import type {
   Code,
   ContinuableConstruct,
@@ -25,7 +30,7 @@ import { ok as assert } from 'devlop'
  * @const {ContinuableConstruct & NamedConstruct} hashbang
  */
 const hashbang: ContinuableConstruct & NamedConstruct = {
-  add: 'after',
+  add: constants.addConstructAfter,
   continuation: { tokenize: tokenizeHashbangContinuation },
   exit: exitHashbang,
   name: `${tt.comment}:${kind.hashbang}`,
@@ -110,10 +115,7 @@ function tokenizeHashbang(
     effects.enter(tt.comment, { kind: kind.hashbang })
     effects.enter(tt.commentOpener)
 
-    return factoryMarkers(effects, afterFirstMarker, nok, {
-      code,
-      type: null
-    })(code)
+    return factoryMarkers(effects, afterFirstMarker, nok, code)(code)
   }
 
   /**

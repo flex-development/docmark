@@ -12,7 +12,7 @@ import type {
   State,
   TokenizeContext
 } from '@flex-development/docmark-util-types'
-import { eol, eos, whitespace } from '@flex-development/mark-util-character'
+import { eos, whitespace } from '@flex-development/mark-util-character'
 import { ok as assert } from 'devlop'
 
 /**
@@ -88,8 +88,10 @@ function tokenizeTrailingWhitespace(
     if (!whitespace(code)) return nok(code)
     assert(!self.parser.atBlankLine, 'did not expect blank line')
 
-    return factorySpace(effects, afterWhitespaceTrail, tt.whitespace, null, {
-      _trailing: true
+    return factorySpace(effects, afterWhitespaceTrail, {
+      fields: { _trailing: true },
+      max: null,
+      type: tt.whitespace
     })(code)
   }
 
@@ -108,7 +110,7 @@ function tokenizeTrailingWhitespace(
    */
   function afterWhitespaceTrail(this: void, code: Code): State | undefined {
     // capture line ending.
-    if (eol(code)) {
+    if (self.eol(code)) {
       effects.enter(tt.lineEnding)
       effects.consume(code)
       effects.exit(tt.lineEnding)

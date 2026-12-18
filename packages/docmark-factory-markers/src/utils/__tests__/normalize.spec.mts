@@ -4,8 +4,11 @@
  */
 
 import { codes } from '@flex-development/docmark-util-symbol'
-import type { Marker, MarkerInfo } from '@flex-development/docmark-util-types'
-import type { CodeCheck } from '@flex-development/mark/parse'
+import type {
+  CodeCheck,
+  Marker,
+  MarkerInfo
+} from '@flex-development/docmark-util-types'
 import { beforeAll, describe, expect, it, vi } from 'vitest'
 import testSubject from '../normalize.mts'
 

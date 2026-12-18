@@ -21,7 +21,7 @@ const markdown: NormalizedExtension = {
   [constants.contentTypeDocument]: {
     [codes.asterisk]: commonmark.list,
     [codes.plusSign]: commonmark.list,
-    [codes.dash]: commonmark.list,
+    [codes.hyphenMinus]: commonmark.list,
     [codes.digit0]: commonmark.list,
     [codes.digit1]: commonmark.list,
     [codes.digit2]: commonmark.list,
@@ -37,9 +37,9 @@ const markdown: NormalizedExtension = {
   [constants.contentTypeFlow]: {
     [codes.numberSign]: commonmark.headingAtx,
     [codes.asterisk]: commonmark.thematicBreak,
-    [codes.dash]: [commonmark.setextUnderline, commonmark.thematicBreak],
+    [codes.hyphenMinus]: [commonmark.setextUnderline, commonmark.thematicBreak],
     [codes.lessThan]: commonmark.htmlFlow,
-    [codes.equalsTo]: commonmark.setextUnderline,
+    [codes.equals]: commonmark.setextUnderline,
     [codes.underscore]: commonmark.thematicBreak,
     [codes.graveAccent]: commonmark.codeFenced,
     [codes.tilde]: commonmark.codeFenced
@@ -79,6 +79,6 @@ const markdown: NormalizedExtension = {
       { resolveAll: string.resolveAll! }
     ]
   }
-}
+} as unknown as NormalizedExtension
 
 export default markdown

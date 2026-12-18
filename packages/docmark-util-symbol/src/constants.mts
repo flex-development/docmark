@@ -9,6 +9,8 @@
  * @enum {number | string}
  */
 const constants = {
+  addConstructAfter: 'after',
+  addConstructBefore: 'before',
   attentionSideAfter: 2,
   attentionSideBefore: 1,
   atxHeadingOpeningFenceSizeMax: 6,

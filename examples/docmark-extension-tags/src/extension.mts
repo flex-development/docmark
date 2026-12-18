@@ -17,10 +17,10 @@ import tag from './constructs/tag.mts'
  */
 const extension: NormalizedExtension = {
   [constants.contentTypeComment]: {
-    [codes.atSign]: tag
+    [codes.at]: tag
   },
   [constants.contentTypeText]: {
-    [codes.leftCurlyBrace]: inlineTag
+    [codes.leftCurlyBracket]: inlineTag
   }
 }
 
