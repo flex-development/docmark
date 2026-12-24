@@ -11,7 +11,7 @@ import {
 import { scopes } from '@flex-development/commitlint-config'
 
 /**
- * `commitlint` configuration object.
+ * The `commitlint` configuration object.
  *
  * @const {UserConfig} config
  */
@@ -21,8 +21,8 @@ const config: UserConfig = {
     'header-max-length': [Severity.Error, 'always', 105],
     'scope-enum': [Severity.Error, 'always', scopes([
       'chore',
-      'combine-extensions',
       'docmark',
+      'ecosystem',
       'examples',
       'factory-block',
       'factory-identifier',
@@ -30,8 +30,10 @@ const config: UserConfig = {
       'factory-markers',
       'factory-space',
       'grammar',
-      'subtokenize',
-      'symbol'
+      'util-combine-extensions',
+      'util-subtokenize',
+      'util-symbol',
+      'util-types'
     ])],
     'scope-max-length': [Severity.Error, 'always', Number.POSITIVE_INFINITY]
   }

@@ -55,7 +55,7 @@
   "types": "./dist/index.d.mts",
   "dependencies": {
     "@flex-development/docmark-util-types": "workspace:1.0.0-alpha.22",
-    "@flex-development/mark-util-combine-extensions": "1.0.0-alpha.6"
+    "@flex-development/mark-util-combine-extensions": "1.0.0-alpha.7"
   },
   "devDependencies": {
     "@flex-development/docmark-grammar": "workspace:*",
