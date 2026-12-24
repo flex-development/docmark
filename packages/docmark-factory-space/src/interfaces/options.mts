@@ -15,24 +15,25 @@ import type {
  */
 interface Options {
   /**
-   * The token fields to apply if whitespace is encountered.
+   * The fields to apply to the emitted token.
    *
    * @see {@linkcode TokenFields}
    */
   fields?: TokenFields | null | undefined
 
   /**
-   * The maximum number of spaces/tabs to consume (exclusive).
+   * The maximum number of whitespace codes to consume (exclusive).
    *
-   * @default
-   *  max ? max - 1 : Number.POSITIVE_INFINITY
+   * A value of `0`, `null`, or `undefined` imposes no limit.
    */
   max?: number | null | undefined
 
   /**
    * The failed tokenization state.
    *
-   * This state is switched to when no whitespace can be captured.
+   * This state is switched to when
+   * the initial character code cannot be matched.\
+   * If omitted, the successful tokenization state is used instead.
    *
    * @see {@linkcode State}
    */
@@ -40,6 +41,8 @@ interface Options {
 
   /**
    * The whitespace matcher.
+   *
+   * The end-of-stream code cannot be matched.
    *
    * @see {@linkcode CodeCheck}
    *

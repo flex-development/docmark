@@ -1,6 +1,6 @@
 {
   "name": "@flex-development/docmark-factory-space",
-  "description": "docmark factory to parse docmark space",
+  "description": "docmark factory to parse whitespace",
   "version": "1.0.0-alpha.22",
   "keywords": [
     "docmark",
@@ -9,7 +9,7 @@
     "typescript"
   ],
   "license": "BSD-3-Clause",
-  "homepage": "https://github.com/flex-development/docmark-util-types/tree/main/packages/flex-development/docmark-factory-space",
+  "homepage": "https://github.com/flex-development/docmark/tree/main/packages/docmark-factory-space",
   "repository": {
     "directory": "packages/docmark-factory-space",
     "type": "git",
