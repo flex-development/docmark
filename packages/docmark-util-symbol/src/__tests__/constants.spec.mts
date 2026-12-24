@@ -3,6 +3,7 @@
  * @module docmark-util-symbol/tests/unit/constants
  */
 
+import * as mark from '@flex-development/mark-util-symbol'
 import * as micromark from 'micromark-util-symbol'
 import { describe, expect, it } from 'vitest'
 import testSubject from '../constants.mts'
@@ -12,7 +13,11 @@ describe('unit:constants', () => {
     expect(testSubject).toMatchSnapshot()
   })
 
-  it('should match micromark.constants', () => {
+  it('should be superset of micromark.constants', () => {
     expect(testSubject).toMatchObject(micromark.constants)
+  })
+
+  it('should not be superset of mark.constants', () => {
+    expect(testSubject).not.toMatchObject(mark.constants)
   })
 })

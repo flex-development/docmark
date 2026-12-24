@@ -50,10 +50,10 @@
   "types": "./dist/index.d.mts",
   "dependencies": {
     "@flex-development/docmark-util-types": "workspace:1.0.0-alpha.22",
-    "@flex-development/mark-factory-space": "1.0.0-alpha.5"
+    "@flex-development/mark-factory-space": "1.0.0-alpha.6"
   },
   "devDependencies": {
-    "@flex-development/mark": "1.0.0-alpha.18"
+    "@flex-development/mark": "1.0.0-alpha.19"
   },
   "sideEffects": false
 }

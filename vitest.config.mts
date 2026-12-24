@@ -44,7 +44,10 @@ function config(this: void, env: ConfigEnv): ViteUserConfig {
    *
    * @const {ReadonlyArray<Workspace>} projects
    */
-  const projects: readonly Workspace[] = [...listPackages(), ...listExamples()]
+  const projects: readonly Workspace[] = [
+    ...listPackages({ topological: true }),
+    ...listExamples({ topological: true })
+  ]
 
   return {
     test: {

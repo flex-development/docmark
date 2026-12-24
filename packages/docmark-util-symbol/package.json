@@ -50,6 +50,7 @@
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.mts",
   "devDependencies": {
+    "@flex-development/mark-util-symbol": "1.0.0-alpha.17",
     "micromark-util-symbol": "2.0.1"
   },
   "sideEffects": false

@@ -3,6 +3,7 @@
  * @module docmark-util-symbol/tests/unit/codes
  */
 
+import * as mark from '@flex-development/mark-util-symbol'
 import { describe, expect, it } from 'vitest'
 import testSubject from '../codes.mts'
 
@@ -35,5 +36,9 @@ describe('unit:codes', () => {
 
   it('should be character code dictionary', () => {
     expect(testSubject).toMatchSnapshot()
+  })
+
+  it('should equal mark.codes', () => {
+    expect(testSubject).eql(mark.codes)
   })
 })
