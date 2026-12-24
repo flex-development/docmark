@@ -4,7 +4,12 @@
  */
 
 /**
- * The token type dictionary.
+ * The shared token type dictionary.
+ *
+ * Includes token types used throughout the `docmark` ecosystem,
+ * as well as shared token types from `mark` and `micromark`.
+ *
+ * Not all token types are used by the default syntax extension.
  *
  * @enum {string}
  */
@@ -76,6 +81,8 @@ const tt = {
   escapeMarker: 'escapeMarker',
   hardBreakEscape: 'hardBreakEscape',
   hardBreakTrailing: 'hardBreakTrailing',
+  hexEscape: 'hexEscape',
+  hexEscapeValue: 'hexEscapeValue',
   htmlFlow: 'htmlFlow',
   htmlFlowData: 'htmlFlowData',
   htmlText: 'htmlText',
@@ -111,6 +118,8 @@ const tt = {
   namepathConnector: 'namepathConnector',
   namepathIdentifier: 'namepathIdentifier',
   namepathMarker: 'namepathMarker',
+  nulEscape: 'nulEscape',
+  nulEscapeValue: 'nulEscapeValue',
   paragraph: 'paragraph',
   reference: 'reference',
   referenceMarker: 'referenceMarker',
@@ -144,6 +153,8 @@ const tt = {
   typeExpressionValue: 'typeExpressionValue',
   typeMetadata: 'typeMetadata',
   typeMetadataMarker: 'typeMetadataMarker',
+  unicodeEscape: 'unicodeEscape',
+  unicodeEscapeValue: 'unicodeEscapeValue',
   whitespace: 'whitespace'
 } as const
 

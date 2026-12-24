@@ -69,6 +69,8 @@ exports[`unit:tt > should be token type dictionary 1`] = `
   "escapeMarker": "escapeMarker",
   "hardBreakEscape": "hardBreakEscape",
   "hardBreakTrailing": "hardBreakTrailing",
+  "hexEscape": "hexEscape",
+  "hexEscapeValue": "hexEscapeValue",
   "htmlFlow": "htmlFlow",
   "htmlFlowData": "htmlFlowData",
   "htmlText": "htmlText",
@@ -104,6 +106,8 @@ exports[`unit:tt > should be token type dictionary 1`] = `
   "namepathConnector": "namepathConnector",
   "namepathIdentifier": "namepathIdentifier",
   "namepathMarker": "namepathMarker",
+  "nulEscape": "nulEscape",
+  "nulEscapeValue": "nulEscapeValue",
   "paragraph": "paragraph",
   "reference": "reference",
   "referenceMarker": "referenceMarker",
@@ -137,6 +141,8 @@ exports[`unit:tt > should be token type dictionary 1`] = `
   "typeExpressionValue": "typeExpressionValue",
   "typeMetadata": "typeMetadata",
   "typeMetadataMarker": "typeMetadataMarker",
+  "unicodeEscape": "unicodeEscape",
+  "unicodeEscapeValue": "unicodeEscapeValue",
   "whitespace": "whitespace",
 }
 `;

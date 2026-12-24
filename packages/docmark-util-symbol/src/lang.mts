@@ -6,6 +6,11 @@
 /**
  * The source language identifier dictionary.
  *
+ * The `null` value represents the absence of a source language identifier.
+ *
+ * The presence of a language identifier does not imply that comment syntax
+ * for that language is registered.
+ *
  * @enum {Lowercase<string> | null}
  */
 const lang = {

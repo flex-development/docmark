@@ -10,7 +10,7 @@
     "utility"
   ],
   "license": "BSD-3-Clause",
-  "homepage": "https://github.com/flex-development/docmark-util-types/tree/main/packages/flex-development/docmark-util-symbol",
+  "homepage": "https://github.com/flex-development/docmark/tree/main/packages/docmark-util-symbol",
   "repository": {
     "directory": "packages/docmark-util-symbol",
     "type": "git",

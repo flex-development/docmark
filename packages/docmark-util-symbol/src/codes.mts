@@ -7,14 +7,12 @@
  * The character code dictionary.
  *
  * `docmark` works based on character codes.\
- * This module contains constants for the ASCII block and the replacement
- * character.
+ * This module contains constants for ASCII and selected Unicode characters,
+ * as well as special codes used during tokenization.
  *
- * A few codes are handled in a special way, such as line endings (CR, LF,
- * and CR+LF, commonly known as end-of-line: EOLs), as well as tab (horizontal
- * tab) and its expansion based on what column it’s at (virtual space).\
- * As values are preprocessed before handling them, the actual characters LF,
- * CR, and HT are guaranteed to not exist.
+ * Negative codes represent stream sentinels, normalized line endings,
+ * horizontal tabs, and virtual spaces.\
+ * The `null` code represents the end of a stream.
  *
  * @see https://codepoints.net
  * @see https://compart.com/en/unicode/category

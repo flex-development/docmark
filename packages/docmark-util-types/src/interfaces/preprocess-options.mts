@@ -39,7 +39,9 @@ interface PreprocessOptions {
   /**
    * The number of columns represented by a horizontal tab.
    *
-   * @default constants.tabSize
+   * Use a value of `4` for compatibility with CommonMark tab expansion.
+   *
+   * @default import('@flex-development/mark-util-symbol').constants.tabSize
    */
   tabSize?: number | null | undefined
 }

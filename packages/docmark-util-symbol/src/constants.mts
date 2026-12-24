@@ -4,7 +4,10 @@
  */
 
 /**
- * The constant value dictionary.
+ * The shared constant value dictionary.
+ *
+ * Includes protocol constants, configuration defaults, numeric bases,
+ * and implementation limits.
  *
  * @enum {number | string}
  */
@@ -54,7 +57,7 @@ const constants = {
   listItemValueSizeMax: 10,
   numericBaseDecimal: 10,
   numericBaseHexadecimal: 0x10,
-  tabSize: 4,
+  tabSize: 4, // tab size used by commonmark.
   thematicBreakMarkerCountMin: 3,
   v8MaxSafeChunkSize: 10_000
 } as const

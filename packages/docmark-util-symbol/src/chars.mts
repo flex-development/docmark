@@ -9,6 +9,10 @@
  * Although `docmark` works based on character codes,
  * this module includes string versions of those codes.
  *
+ * Each key corresponds to a key in `codes`.
+ * Values represent Unicode characters, normalized whitespace,
+ * or special stream codes.
+ *
  * @see https://www.compart.com/en/unicode/category
  *
  * @enum {string | null}
