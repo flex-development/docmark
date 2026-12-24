@@ -14,7 +14,7 @@ import type { TokenType } from '@flex-development/docmark-util-types'
  * @param {TokenType | null | undefined} type
  *  The token type to normalize
  * @return {TokenType | null}
- *  The token type, `null` if `type` is `undefined`
+ *  The specified `type` if not `undefined`, or {@linkcode tt.identifier}
  */
 function token(
   this: void,

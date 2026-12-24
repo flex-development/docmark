@@ -3,7 +3,6 @@
  * @module docmark-factory-identifier/factory
  */
 
-import { tt } from '@flex-development/docmark-util-symbol'
 import type {
   Effects,
   State,
@@ -14,6 +13,20 @@ import token from './internal/token.mts'
 
 /**
  * Tokenize an identifier.
+ *
+ * The first character code must satisfy the `idStart` predicate.\
+ * Subsequent character codes must satisfy the `idContinue` predicate.
+ *
+ * If the first character code is invalid, the `nok` state is switched to,
+ * and tokenization fails without consuming the code.\
+ * Otherwise, character codes are consumed until the first character code that
+ * cannot continue the identifier is reached.\
+ * The `ok` state is then switched to, leaving that code unconsumed.
+ *
+ * When a string token `type` is provided, a token of the specified type
+ * spanning the identifier is created.\
+ * When `undefined`, an `identifier` token spanning the identifier is created.\
+ * When `null`, the identifier is consumed without creating a token.
  *
  * @see {@linkcode Effects}
  * @see {@linkcode State}
@@ -28,8 +41,9 @@ import token from './internal/token.mts'
  * @param {State} nok
  *  The failed tokenization state
  * @param {TokenType | null | undefined} [type]
- *  The token type to capture the identifier as.
- *  If `undefined`, defaults to {@linkcode tt.identifier}
+ *  The token type to capture the identifier as.\
+ *  If `null`, the identifier is consumed without creating a token.\
+ *  If `undefined`, defaults to `tt.identifier`
  * @return {State}
  *  The initial state
  */
