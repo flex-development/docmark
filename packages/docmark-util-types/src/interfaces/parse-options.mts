@@ -7,10 +7,12 @@ import type {
   CodeCheck,
   CodePoint,
   ContentType,
-  Extension,
+  CreateExtensions,
+  Extensions,
   FinalizeContext,
   InitialConstruct,
-  InitialConstructs
+  InitialConstructs,
+  Point
 } from '@flex-development/docmark-util-types'
 
 /**
@@ -21,7 +23,7 @@ import type {
  * @example
  *  declare module '@flex-development/docmark-util-types' {
  *    interface ParseOptions {
- *      from?: Point | null | undefined
+ *      filename?: string | null | undefined
  *    }
  *  }
  */
@@ -31,13 +33,13 @@ interface ParseOptions {
    *
    * @see {@linkcode CodeCheck}
    *
-   * @default
-   *  import('@flex-development/mark-util-character').streamBreak
+   * @default import('@flex-development/mark-util-character').streamBreak
    */
   break?: CodeCheck | null | undefined
 
   /**
-   * The stream break code.
+   * The stream break code returned by lookahead when no further chunks are
+   * available and end of stream has not been reached.
    *
    * @see {@linkcode CodePoint}
    *
@@ -46,7 +48,9 @@ interface ParseOptions {
   breakcode?: CodePoint | null | undefined
 
   /**
-   * The name of the debug logger.
+   * The namespace of the debug logger.
+   *
+   * @default 'docmark'
    */
   debug?: string | null | undefined
 
@@ -55,17 +59,18 @@ interface ParseOptions {
    *
    * @see {@linkcode CodeCheck}
    *
-   * @default
-   *  import('@flex-development/mark-util-character').eol
+   * @default import('@flex-development/mark-util-character').eol
    */
   eol?: CodeCheck | null | undefined
 
   /**
-   * The list of syntax extensions to apply.
+   * A syntax extension, a collection of syntax extensions,
+   * or a factory function.
    *
-   * @see {@linkcode Extension}
+   * @see {@linkcode CreateExtensions}
+   * @see {@linkcode Extensions}
    */
-  extensions?: Extension[] | null | undefined
+  extensions?: CreateExtensions | Extensions | null | undefined
 
   /**
    * Finalize the tokenization context.
@@ -73,6 +78,19 @@ interface ParseOptions {
    * @see {@linkcode FinalizeContext}
    */
   finalizeContext?: FinalizeContext | null | undefined
+
+  /**
+   * The point before the first character in the content.
+   *
+   * Token positions will be relative to this point unless overridden
+   * when creating a tokenizer.
+   *
+   * @see {@linkcode Point}
+   *
+   * @default
+   *  { column: 1, line: 1, offset: 0 }
+   */
+  from?: Point | null | undefined
 
   /**
    * Record where each key is {@linkcode ContentType}

@@ -116,9 +116,21 @@ describe('unit-d:interfaces/TokenizeContext', () => {
       .toEqualTypeOf<Nilable<boolean>>()
   })
 
+  it('should match [moveOnBreak?: boolean | null | undefined]', () => {
+    expectTypeOf<TestSubject>()
+      .toHaveProperty('moveOnBreak')
+      .toEqualTypeOf<Nilable<boolean>>()
+  })
+
   it('should match [noEmptyTokens?: boolean | null | undefined]', () => {
     expectTypeOf<TestSubject>()
       .toHaveProperty('noEmptyTokens')
+      .toEqualTypeOf<Nilable<boolean>>()
+  })
+
+  it('should match [noPrevious?: boolean | null | undefined]', () => {
+    expectTypeOf<TestSubject>()
+      .toHaveProperty('noPrevious')
       .toEqualTypeOf<Nilable<boolean>>()
   })
 

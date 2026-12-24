@@ -8,9 +8,9 @@ import { describe, expectTypeOf, it } from 'vitest'
 import type TestSubject from '../inside-span.mts'
 
 describe('unit-d:interfaces/InsideSpan', () => {
-  it('should match [null?: Pick<Construct, "resolveAll">[] | undefined]', () => {
+  it('should match [null?: Pick<Construct, "resolveAll">[] | null | undefined]', () => {
     expectTypeOf<TestSubject>()
       .toHaveProperty('null')
-      .toEqualTypeOf<Pick<Construct, 'resolveAll'>[] | undefined>()
+      .toEqualTypeOf<Pick<Construct, 'resolveAll'>[] | null | undefined>()
   })
 })

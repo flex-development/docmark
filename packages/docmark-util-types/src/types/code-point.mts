@@ -4,7 +4,8 @@
  */
 
 /**
- * The return value of [`String#codePointAt`][codepointat].
+ * A Unicode code point represented as a number,
+ * such as the numeric value returned by [`String#codePointAt`][codepointat].
  *
  * [codepointat]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String/codePointAt
  */

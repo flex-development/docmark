@@ -5,7 +5,7 @@
 
 import type {
   Position,
-  TokenFields,
+  TokenInfo,
   TokenType
 } from '@flex-development/docmark-util-types'
 import { describe, expectTypeOf, it } from 'vitest'
@@ -16,8 +16,8 @@ describe('unit-d:interfaces/Token', () => {
     expectTypeOf<TestSubject>().toExtend<Position>()
   })
 
-  it('should extend TokenFields', () => {
-    expectTypeOf<TestSubject>().toExtend<TokenFields>()
+  it('should extend TokenInfo', () => {
+    expectTypeOf<TestSubject>().toExtend<TokenInfo>()
   })
 
   it('should match [type: T]', () => {

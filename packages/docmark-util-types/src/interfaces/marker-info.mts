@@ -16,7 +16,7 @@ import type {
 interface MarkerInfo {
   /**
    * The character code to consume, the character code matcher,
-   * or `true` to allow any code.
+   * or `true` to match any character code except end of stream.
    *
    * @see {@linkcode CodeCheck}
    * @see {@linkcode Marker}
@@ -31,19 +31,21 @@ interface MarkerInfo {
   fields?: TokenFields | null | undefined
 
   /**
-   * Whether the comment marker is optional.
+   * Whether the marker is optional.
    *
    * If `true`, an unexpected code successfully terminates the marker sequence.
    */
   optional?: boolean | null | undefined
 
   /**
-   * The token type to emit when {@linkcode code}, or the character code matched
-   * by `code`, is consumed.
+   * The token type to emit
+   * when a character code matching {@linkcode code} is consumed.
    *
-   * If `null`, `code` is consumed without emitting a token.
+   * If `null`, the matching code is consumed without emitting a token.
    *
    * @see {@linkcode TokenType}
+   *
+   * @default tt.commentMarker
    */
   type?: TokenType | null | undefined
 }

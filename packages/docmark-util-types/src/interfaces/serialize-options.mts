@@ -3,21 +3,35 @@
  * @module docmark-util-types/interfaces/SerializeOptions
  */
 
+import type { CodeCheck } from '@flex-development/docmark-util-types'
+
 /**
  * Options for serializing chunks.
  */
 interface SerializeOptions {
   /**
-   * A string representing a serialized stream break, a boolean indicating
-   * whether the stream break code should be serialized to a space (` `) rather
-   * than an empty string, or `null` to error on serialization attempt.
+   * Check if a character code represents a stream break.
    *
-   * @default null
+   * @see {@linkcode CodeCheck}
+   *
+   * @default import('@flex-development/mark-util-character').streamBreak
+   */
+  break?: CodeCheck | null | undefined
+
+  /**
+   * How to serialize stream break codes.
+   *
+   * - `false`: serialize to an empty string
+   * - `true`: serialize to a space (` `)
+   * - `string`: serialize to the specified string
+   * - `null`: fall back to normal chunk serialization
+   *
+   * @default false
    */
   breaks?: boolean | string | null | undefined
 
   /**
-   * Whether to expand tabs.
+   * Whether to expand tabs into spaces.
    */
   expandTabs?: boolean | null | undefined
 }

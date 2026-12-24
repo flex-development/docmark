@@ -111,6 +111,12 @@ describe('unit-d:interfaces/TokenFields', () => {
       .toEqualTypeOf<Nilable<Language>>()
   })
 
+  it('should match [malformed?: boolean | null | undefined]', () => {
+    expectTypeOf<TestSubject>()
+      .toHaveProperty('malformed')
+      .toEqualTypeOf<Nilable<boolean>>()
+  })
+
   it('should match [next?: Token | null | undefined]', () => {
     expectTypeOf<TestSubject>()
       .toHaveProperty('next')

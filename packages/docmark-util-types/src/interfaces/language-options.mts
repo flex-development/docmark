@@ -12,26 +12,26 @@
  * @example
  *  declare module '@flex-development/docmark-util-types' {
  *    interface LanguageOptions {
- *      codeTags?: string[] | undefined
+ *      codeTags?: string[] | null | undefined
  *    }
  *  }
  *
  * @example
  *  import type { LanguageOptions } from '@flex-development/docmark-util-types'
  *
- *  export interface MyLanguageOptions extends LanguageOptions {
- *    documentationOnly?: boolean | undefined
+ *  export interface TypeScriptOptions extends LanguageOptions {
+ *    documentationOnly?: boolean | null | undefined
  *  }
  *
  *  declare module '@flex-development/docmark-util-types' {
  *    interface Settings {
- *      lang?: MyLanguageOptions
+ *      typescript?: TypeScriptOptions | null | undefined
  *    }
  *  }
  */
 interface LanguageOptions {
   /**
-   * Whether indented syntax is enabled.
+   * Whether indented comment continuation syntax is enabled.
    */
   indented?: boolean | null | undefined
 }

@@ -20,7 +20,7 @@ import type {
  *
  * @param {TokenType} type
  *  The token type
- * @param {TokenFields | undefined} [fields]
+ * @param {TokenFields | null | undefined} [fields]
  *  The token fields
  * @return {Token}
  *  The open token
@@ -28,7 +28,7 @@ import type {
 type Enter = (
   this: void,
   type: TokenType,
-  fields?: TokenFields | undefined
+  fields?: TokenFields | null | undefined
 ) => Token
 
 export type { Enter as default }

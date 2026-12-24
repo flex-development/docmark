@@ -3,13 +3,19 @@
  * @module docmark-util-types/types/DefineSkip
  */
 
-import type { Place } from '@flex-development/docmark-util-types'
+import type { ApplySkip, Place } from '@flex-development/docmark-util-types'
 
 /**
  * Define a skip point.
  *
- * This is useful for defining where a line starts after a prefix.
+ * Skip points define where normalized content starts after a line prefix has
+ * been excluded from the tokenizer input. This allows the tokenizer to retain
+ * the original source positions of that content.
  *
+ * > 👉 **Note**: Registering a skip point does not immediately advance the
+ * > position of the tokenizer.
+ *
+ * @see {@linkcode ApplySkip}
  * @see {@linkcode Place}
  *
  * @this {void}

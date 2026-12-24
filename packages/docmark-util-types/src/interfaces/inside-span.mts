@@ -10,11 +10,11 @@ import type { Construct } from '@flex-development/docmark-util-types'
  */
 interface InsideSpan {
   /**
-   * The list of resolvers to run.
+   * The list of objects whose `resolveAll` handlers should be run.
    *
    * @see {@linkcode Construct}
    */
-  null?: Pick<Construct, 'resolveAll'>[] | undefined
+  null?: Pick<Construct, 'resolveAll'>[] | null | undefined
 }
 
 export type { InsideSpan as default }

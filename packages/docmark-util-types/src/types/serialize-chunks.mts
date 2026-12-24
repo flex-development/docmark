@@ -9,7 +9,7 @@ import type {
 } from '@flex-development/docmark-util-types'
 
 /**
- * Stringify a slice of `chunks`.
+ * Serialize a list of `chunks`.
  *
  * @see {@linkcode Chunk}
  * @see {@linkcode SerializeOptions}
@@ -19,9 +19,9 @@ import type {
  * @param {Chunk[]} chunks
  *  The chunks to serialize
  * @param {SerializeOptions | boolean | null | undefined} [options]
- *  Options for serializing or whether to expand tabs
+ *  The serialization options or whether to expand tabs
  * @return {string}
- *  The string value of `chunks`
+ *  The serialized chunks
  */
 type SerializeChunks = (
   this: void,

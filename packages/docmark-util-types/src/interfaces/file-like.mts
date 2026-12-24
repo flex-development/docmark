@@ -1,6 +1,6 @@
 /**
- * @file Type Aliases - FileLike
- * @module docmark-util-types/types/FileLike
+ * @file Interfaces - FileLike
+ * @module docmark-util-types/interfaces/FileLike
  */
 
 import type { Value } from '@flex-development/docmark-util-types'
@@ -8,7 +8,7 @@ import type { Value } from '@flex-development/docmark-util-types'
 /**
  * A file-like structure.
  */
-type FileLike = {
+interface FileLike {
   /**
    * The contents of the file.
    *

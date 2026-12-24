@@ -14,6 +14,9 @@ import type {
 
 /**
  * Context object to transition the state machine.
+ *
+ * The context object contains operations for consuming character codes,
+ * emitting tokens, and trying constructs within a state machine.
  */
 interface Effects {
   /**
@@ -33,7 +36,7 @@ interface Effects {
   check: Check
 
   /**
-   * Deal with a character code and move onto the next.
+   * Consume a character code and advance to the next.
    *
    * @see {@linkcode Consume}
    */

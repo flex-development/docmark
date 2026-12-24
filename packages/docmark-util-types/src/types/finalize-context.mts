@@ -13,7 +13,7 @@ import type { TokenizeContext } from '@flex-development/docmark-util-types'
  * @this {void}
  *
  * @param {TokenizeContext} context
- *  The current tokenization context
+ *  The tokenization context
  * @return {undefined}
  */
 type FinalizeContext = (this: void, context: TokenizeContext) => undefined

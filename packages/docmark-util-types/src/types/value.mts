@@ -4,9 +4,9 @@
  */
 
 /**
- * The contents of a file.
+ * Input content represented as text or bytes.
  *
- * Can be text or an {@linkcode Uint8Array}-like structure.
+ * Can be a string or a {@linkcode Uint8Array}.
  */
 type Value = Uint8Array | string
 

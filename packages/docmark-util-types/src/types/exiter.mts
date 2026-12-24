@@ -5,6 +5,7 @@
 
 import type {
   Effects,
+  State,
   TokenizeContext,
   Tokenizer
 } from '@flex-development/docmark-util-types'
@@ -12,8 +13,8 @@ import type {
 /**
  * The final hook to run when a container must be closed.
  *
- * > 👉 **Note**: Like a {@linkcode Tokenizer}, but without `ok` and `nok`,
- * > and returns `undefined`.
+ * > 👉 **Note**: Like a {@linkcode Tokenizer},
+ * > but does not accept `ok` or `nok` or return a {@linkcode State}.
  *
  * @see {@linkcode Effects}
  * @see {@linkcode TokenizeContext}

@@ -16,7 +16,7 @@ import type { LanguageSettings } from '@flex-development/docmark-util-types'
  * @example
  *  declare module '@flex-development/docmark-util-types' {
  *    interface Settings {
- *      javascript?: JsOptions
+ *      javascript?: JavaScriptOptions | null | undefined
  *    }
  *  }
  *

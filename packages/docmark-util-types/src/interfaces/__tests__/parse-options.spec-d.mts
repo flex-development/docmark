@@ -6,9 +6,11 @@
 import type {
   CodeCheck,
   CodePoint,
-  Extension,
+  CreateExtensions,
+  Extensions,
   FinalizeContext,
-  InitialConstructs
+  InitialConstructs,
+  Point
 } from '@flex-development/docmark-util-types'
 import type { Nilable } from '@flex-development/tutils'
 import { describe, expectTypeOf, it } from 'vitest'
@@ -45,16 +47,22 @@ describe('unit-d:interfaces/ParseOptions', () => {
       .toEqualTypeOf<Nilable<CodeCheck>>()
   })
 
-  it('should match [extensions?: Extension[] | null | undefined]', () => {
+  it('should match [extensions?: CreateExtensions | Extensions | null | undefined]', () => {
     expectTypeOf<TestSubject>()
       .toHaveProperty('extensions')
-      .toEqualTypeOf<Nilable<Extension[]>>()
+      .toEqualTypeOf<Nilable<CreateExtensions | Extensions>>()
   })
 
   it('should match [finalizeContext?: FinalizeContext | null | undefined]', () => {
     expectTypeOf<TestSubject>()
       .toHaveProperty('finalizeContext')
       .toEqualTypeOf<Nilable<FinalizeContext>>()
+  })
+
+  it('should match [from?: Point | null | undefined]', () => {
+    expectTypeOf<TestSubject>()
+      .toHaveProperty('from')
+      .toEqualTypeOf<Nilable<Point>>()
   })
 
   it('should match [initializers?: Partial<InitialConstructs> | null | undefined]', () => {

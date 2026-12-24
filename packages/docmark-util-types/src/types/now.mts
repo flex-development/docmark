@@ -13,7 +13,7 @@ import type { Place } from '@flex-development/docmark-util-types'
  * @this {void}
  *
  * @return {Place}
- *  The current place
+ *  The current place in the content
  */
 type Now = (this: void) => Place
 

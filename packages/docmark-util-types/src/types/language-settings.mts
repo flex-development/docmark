@@ -9,11 +9,11 @@ import type {
 } from '@flex-development/docmark-util-types'
 
 /**
- * Record, where each key is a {@linkcode Language}
- * and each value is a {@linkcode LanguageOptions} object.
+ * Record where each key is a {@linkcode Language}
+ * and each value is an optional {@linkcode LanguageOptions} object.
  *
  * To register custom language identifiers, augment {@linkcode LanguageMap}.\
- * They will be added to this union automatically.
+ * They will be added to this record automatically.
  */
 type LanguageSettings = {
   [Lang in Language]?: LanguageOptions | null | undefined

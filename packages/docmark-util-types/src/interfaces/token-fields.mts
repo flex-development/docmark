@@ -14,6 +14,8 @@ import type {
 /**
  * Registry of token fields.
  *
+ * Fields can be attached to tokens when they are created or entered.
+ *
  * This interface can be augmented to register custom token fields.
  *
  * @example
@@ -25,7 +27,7 @@ import type {
  */
 interface TokenFields {
   /**
-   * Whether a link opening is balanced balanced:
+   * Whether a link opening is balanced:
    * it’s not a link opening, but has a balanced closing.
    */
   _balanced?: boolean | undefined
@@ -33,8 +35,9 @@ interface TokenFields {
   /**
    * Whether an attention sequence is a closer.
    *
-   * Depending on the character before sequences (`**`), the sequence can open,
-   * close, both, or none.
+   * Depending on the characters before and after the sequence,
+   * it can open *or* close the sequence, open *and* close the sequence,
+   * or do neither.
    */
   _close?: boolean | undefined
 
@@ -69,14 +72,14 @@ interface TokenFields {
   /**
    * Whether an attention sequence is an opener.
    *
-   * Depending on the character before sequences (`**`), the sequence can open,
-   * close, both, or none.
+   * Depending on the characters before and after the sequence,
+   * it can open *or* close the sequence, open *and* close the sequence,
+   * or do neither.
    */
   _open?: boolean | undefined
 
   /**
-   * When {@linkcode contentType} is `comment`, whether the token represents a
-   * comment region.
+   * Whether the token represents a comment region.
    */
   _region?: boolean | null | undefined
 
@@ -88,10 +91,10 @@ interface TokenFields {
   _tokenizer?: TokenizeContext | null | undefined
 
   /**
-   * When {@linkcode contentType} is `comment` or `comments` level, whether a
-   * `whitespace` token represents trailing whitespace.\
-   * Depending on the next logical comment line, trailing whitespaces are
-   * resolved into hard breaks or line suffixes.
+   * When tokenizing `comment` or `comments` content,
+   * whether a `whitespace` token represents trailing whitespace.\
+   * Depending on the next logical comment line,
+   * trailing whitespace is resolved into hard breaks or line suffixes.
    */
   _trailing?: boolean | null | undefined
 
@@ -133,6 +136,11 @@ interface TokenFields {
    * @see {@linkcode Language}
    */
   lang?: Language | null | undefined
+
+  /**
+   * Whether the token represents malformed syntax.
+   */
+  malformed?: boolean | null | undefined
 
   /**
    * The next token in a list of linked tokens.

@@ -8,13 +8,13 @@ import type * as micromark from 'micromark-util-types'
 /**
  * Registry of token types.
  *
- * Libraries and other tools can augment this interface to register
- * custom token types.
+ * This interface can be augmented to register custom token types.\
+ * Libraries extending `docmark` must register their token types.
  *
  * @example
  *  declare module '@flex-development/docmark-util-types' {
  *    interface TokenTypeMap {
- *      custom: 'custom'
+ *      objectExpression: 'objectExpression'
  *    }
  *  }
  *
@@ -41,6 +41,7 @@ interface TokenTypeMap extends micromark.TokenTypeMap {
   inlineTagText: 'inlineTagText'
   interpreterArgument: 'interpreterArgument'
   interpreterPath: 'interpreterPath'
+  listItem: 'listItem'
   namepath: 'namepath'
   namepathConnector: 'namepathConnector'
   namepathIdentifier: 'namepathIdentifier'

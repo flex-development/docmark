@@ -14,7 +14,7 @@ import type { Construct, Exiter } from '@flex-development/docmark-util-types'
  */
 interface ContinuableConstruct extends Construct {
   /**
-   * The continuation construct to parse continued lines.
+   * The continuation construct used to parse continued lines.
    *
    * @see {@linkcode Construct}
    *

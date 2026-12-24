@@ -4,12 +4,12 @@
  */
 
 /**
- * Check a character `code`.
+ * Check whether a value passes a character code test.
  *
  * @this {void}
  *
  * @param {unknown} code
- *  The character code to check
+ *  The value to check
  * @return {boolean}
  *  Whether `code` passes the test
  */

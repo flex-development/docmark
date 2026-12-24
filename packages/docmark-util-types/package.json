@@ -1,6 +1,6 @@
 {
   "name": "@flex-development/docmark-util-types",
-  "description": "docmark utility types",
+  "description": "core types and interfaces for docmark",
   "version": "1.0.0-alpha.22",
   "keywords": [
     "docmark",
@@ -10,7 +10,7 @@
     "utility"
   ],
   "license": "BSD-3-Clause",
-  "homepage": "https://github.com/flex-development/docmark-util-types/tree/main/packages/docmark-util-types",
+  "homepage": "https://github.com/flex-development/docmark/tree/main/packages/docmark-util-types",
   "repository": {
     "directory": "packages/docmark-util-types",
     "type": "git",

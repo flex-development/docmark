@@ -6,11 +6,13 @@
 import type { Extension } from '@flex-development/docmark-util-types'
 
 /**
- * A filtered, combined extension,
- * where all properties of {@linkcode Extension} are optional, but defined.
+ * A filtered, combined syntax extension.
+ *
+ * The optionality of top-level {@linkcode Extension} properties is preserved,
+ * and `null` and `undefined` are excluded from their value types.
  */
 type NormalizedExtension = {
-  [Key in keyof Extension]: Exclude<Extension[Key], null | undefined>
+  [K in keyof Extension]: Exclude<Extension[K], null | undefined>
 }
 
 export type { NormalizedExtension as default }

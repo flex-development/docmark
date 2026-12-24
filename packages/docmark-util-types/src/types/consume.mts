@@ -6,7 +6,7 @@
 import type { Code } from '@flex-development/docmark-util-types'
 
 /**
- * Deal with a character `code` and move onto the next.
+ * Consume a character `code` and advance to the next.
  *
  * @see {@linkcode Code}
  *

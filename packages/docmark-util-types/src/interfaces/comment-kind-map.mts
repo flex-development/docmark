@@ -12,7 +12,7 @@
  * @example
  *  declare module '@flex-development/docmark-util-types' {
  *    interface CommentKindMap {
- *      rust: 'rust'
+ *      directive: 'directive'
  *    }
  *  }
  */

@@ -6,7 +6,7 @@
 import type { TokenizeContext } from '@flex-development/docmark-util-types'
 
 /**
- * Check whether a comment is allowed at the current position.
+ * Check whether comment recognition should be skipped at the current position.
  *
  * @see {@linkcode TokenizeContext}
  *

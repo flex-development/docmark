@@ -6,7 +6,7 @@
 import type { Marker } from '@flex-development/docmark-util-types'
 
 /**
- * Attention marker settings.
+ * Markdown attention marker settings.
  */
 interface AttentionMarkers {
   /**
@@ -14,7 +14,7 @@ interface AttentionMarkers {
    *
    * @see {@linkcode Marker}
    */
-  null?: Marker[] | undefined
+  null?: Marker[] | null | undefined
 }
 
 export type { AttentionMarkers as default }

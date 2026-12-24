@@ -26,7 +26,7 @@ interface LanguageMap {
   /**
    * Forbidden language id.
    *
-   * The ecosystem uses the `null` key to support additional functionality.
+   * The string `null` is not a supported source language identifier.
    */
   null: never
 

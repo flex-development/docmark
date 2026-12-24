@@ -58,8 +58,9 @@ function parse(
     breakcode: options?.breakcode,
     debug: options?.debug ?? 'docmark',
     eol: options?.eol,
-    extensions: extensions as Options['extensions'],
+    extensions,
     finalizeContext,
+    from: options?.from,
     initialize: initialize as Options['initialize']
   })
 

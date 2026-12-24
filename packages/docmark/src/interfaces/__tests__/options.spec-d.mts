@@ -6,7 +6,6 @@
 import type {
   ContentType,
   ParseOptions,
-  Point,
   PreprocessOptions
 } from '@flex-development/docmark-util-types'
 import type { Nilable, OptionalKeys } from '@flex-development/tutils'
@@ -30,11 +29,5 @@ describe('unit-d:interfaces/Options', () => {
     expectTypeOf<TestSubject>()
       .toHaveProperty('contentType')
       .toEqualTypeOf<Nilable<ContentType>>()
-  })
-
-  it('should match [from?: Point | null | undefined]', () => {
-    expectTypeOf<TestSubject>()
-      .toHaveProperty('from')
-      .toEqualTypeOf<Nilable<Point>>()
   })
 })

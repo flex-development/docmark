@@ -212,7 +212,7 @@ By interacting with this repository, organization, or community you agree to abi
 
 [event]: ../docmark-util-types/src/types/event.mts
 
-[file-like]: ../docmark-util-types/src/types/file-like.mts
+[file-like]: ../docmark-util-types/src/interfaces/file-like.mts
 
 [parse-context]: ../docmark-util-types/src/interfaces/parse-context.mts
 

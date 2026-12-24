@@ -6,11 +6,11 @@
 import type { Code } from '@flex-development/docmark-util-types'
 
 /**
- * The main unit in the state machine: a function that gets a character code and
- * has certain effects.
+ * The main unit in the state machine: a function that receives a character code
+ * and has certain effects.
  *
- * A state function returns another function: the next state-as-a-function to go
- * to, or `undefined` when a final state is reached.
+ * After handling `code`, a state function returns another function: the next
+ * state-as-a-function to go to, or `undefined` when a final state is reached.
  *
  * @see {@linkcode Code}
  *

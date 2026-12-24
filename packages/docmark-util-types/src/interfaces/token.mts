@@ -5,19 +5,18 @@
 
 import type {
   Code,
-  Position,
-  TokenFields,
+  TokenInfo,
   TokenType
 } from '@flex-development/docmark-util-types'
 
 /**
- * A span of chunks.
+ * A typed span of zero (`0`) or more character codes.
  *
- * Tokens are the core of what docmark produces: libraries and other tools can
- * turn them into different things.
+ * Tokens are the core of what `docmark` produces:
+ * libraries and other tools can turn them into different things.
  *
- * Tokens are essentially names attached to a slice of chunks,
- * such as `eoc` for end of file, `lineEndingBlank` for certain line endings,
+ * Tokens are essentially names attached to a slice of character codes,
+ * such as `eoc` for end of content, `lineEndingBlank` for certain line endings,
  * `codeFenced` for fenced code, or `summary` for an entire comment summary.
  *
  * Sometimes, more info is attached to tokens, such as `_open` and `_close`
@@ -29,7 +28,7 @@ import type {
  *
  * ```markdown
  * > *a
- * b*.
+ *   b*.
  * ```
  *
  * 1.  The block quote marker and the space after it is parsed first
@@ -40,7 +39,7 @@ import type {
  * The two `chunkFlow` tokens are linked together.
  * The chunks they span are then passed through the `flow` tokenizer.
  *
- * Sometimes tokens need more info!\
+ * Sometimes tokens need more info.\
  * This interface can be augmented to register custom token fields.
  *
  * @example
@@ -51,17 +50,15 @@ import type {
  *  }
  *
  * @see {@linkcode Code}
- * @see {@linkcode Position}
- * @see {@linkcode TokenFields}
+ * @see {@linkcode TokenInfo}
  * @see {@linkcode TokenType}
  *
  * @template {TokenType} [T=TokenType]
  *  The token type
  *
- * @extends {Position}
- * @extends {TokenFields}
+ * @extends {TokenInfo}
  */
-interface Token<T extends TokenType = TokenType> extends Position, TokenFields {
+interface Token<T extends TokenType = TokenType> extends TokenInfo {
   /**
    * The token type.
    */

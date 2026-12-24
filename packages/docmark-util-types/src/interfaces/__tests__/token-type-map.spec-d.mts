@@ -118,6 +118,12 @@ describe('unit-d:interfaces/TokenTypeMap', () => {
       .toEqualTypeOf<'interpreterPath'>()
   })
 
+  it('should match [listItem: "listItem"]', () => {
+    expectTypeOf<TestSubject>()
+      .toHaveProperty('listItem')
+      .toEqualTypeOf<'listItem'>()
+  })
+
   it('should match [namepath: "namepath"]', () => {
     expectTypeOf<TestSubject>()
       .toHaveProperty('namepath')

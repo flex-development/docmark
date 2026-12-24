@@ -9,10 +9,10 @@ import { describe, expectTypeOf, it } from 'vitest'
 import type TestSubject from '../attention-markers.mts'
 
 describe('unit-d:interfaces/AttentionMarkers', () => {
-  it('should match [null?: Marker[] | undefined]', () => {
+  it('should match [null?: Marker[] | null | undefined]', () => {
     expectTypeOf<OptionalKeys<TestSubject>>().extract<'null'>().not.toBeNever()
     expectTypeOf<TestSubject>()
       .toHaveProperty('null')
-      .toEqualTypeOf<Marker[] | undefined>()
+      .toEqualTypeOf<Marker[] | null | undefined>()
   })
 })

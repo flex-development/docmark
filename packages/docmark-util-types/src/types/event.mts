@@ -13,8 +13,13 @@ import type {
 /**
  * The start or end of a token amongst other events.
  *
- * Tokens can "contain" other tokens, even when are stored in a flat list,
- * by `enter`ing before and `exit`ing after them.
+ * An event contains its type (`enter` or `exit`), the associated token,
+ * and the tokenization context.
+ *
+ * Tokens can "contain" other tokens, even if they're stored in a linked list,
+ * by `enter`ing before and `exit`ing after them.\
+ * A containing token is entered before its contained tokens and exited after
+ * them.
  *
  * @see {@linkcode EventType}
  * @see {@linkcode TokenType}

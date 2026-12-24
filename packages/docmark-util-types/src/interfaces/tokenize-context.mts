@@ -8,6 +8,7 @@ import type {
   Code,
   CodeCheck,
   Construct,
+  ConstructRecord,
   ContainerState,
   ContentType,
   CreateToken,
@@ -25,7 +26,7 @@ import type {
 import type { Debugger } from 'debug'
 
 /**
- * Context object to assist with tokenizing syntax constructs.
+ * Context object representing the state and operations of a tokenizer.
  *
  * This interface can be augmented to register custom fields.
  *
@@ -57,18 +58,22 @@ interface TokenizeContext {
    *
    * @see {@linkcode CodeCheck}
    *
-   * @default
-   *  import('@flex-development/mark-util-character').streamBreak
+   * @default import('@flex-development/mark-util-character').streamBreak
    */
   break: CodeCheck
 
   /**
-   * Whether a speculative {@linkcode Check} is being ran.
+   * Whether a speculative {@linkcode Check} is in progress.
    */
   check?: boolean | null | undefined
 
   /**
    * The current character code.
+   *
+   * When a {@linkcode State} function executes, `code` represents the code
+   * passed to that state.\
+   * After consumption, `code` represents the next available code or appropriate
+   * stream sentinel.
    *
    * @see {@linkcode Code}
    */
@@ -84,9 +89,9 @@ interface TokenizeContext {
   /**
    * Shared state set when parsing containers.
    *
-   * Containers are parsed in separate phases:
-   * their first line (`tokenize`), continued lines (`continuation.tokenize`),
-   * and finally `exit`.
+   * Containers are typically parsed in separate phases:\
+   * first line (`tokenize`), continued lines (`continuation.tokenize`),
+   * and finally `exit`.\
    * This record can be used to store information between these hooks.
    *
    * @see {@linkcode ContainerState}
@@ -94,7 +99,7 @@ interface TokenizeContext {
   containerState?: ContainerState | null | undefined
 
   /**
-   * The content type the tokenizer deals with.
+   * The content type being tokenized.
    *
    * @see {@linkcode ContentType}
    *
@@ -121,14 +126,10 @@ interface TokenizeContext {
   readonly debug: Debugger
 
   /**
-   * Define a skip.
+   * Register a skip point.
    *
-   * As containers (comment lines, block quotes, lists), "nibble" a prefix from
-   * the margins, where a line starts after that prefix can be defined here.
-   *
-   * When the tokenizer moves after consuming a line ending corresponding to
-   * the line number in the given point, the tokenizer shifts past the prefix
-   * based on the column in the shifted point.
+   * Skip points allow normalized content to retain original source positions
+   * when line prefixes are excluded from the tokenizer input.
    *
    * @see {@linkcode DefineSkip}
    */
@@ -159,7 +160,7 @@ interface TokenizeContext {
   hooks: Hooks
 
   /**
-   * Whether a construct is interrupting.
+   * Whether a construct is being tried as an interruption.
    *
    * For example, in markdown:
    *
@@ -168,20 +169,31 @@ interface TokenizeContext {
    * # b
    * ```
    *
-   * At `2:1` there is an interruption.
+   * The heading interrupts the paragraph at `2:1`.
    *
    * @see {@linkcode Interrupt}
    */
   interrupt?: boolean | null | undefined
 
   /**
-   * Whether to error on empty tokens.
+   * Whether the position of the tokenizer moves forward at stream breaks.
+   */
+  moveOnBreak?: boolean | null | undefined
+
+  /**
+   * Whether empty tokens are disallowed.
    *
    * > 👉 **Note**: Error only thrown with `development` export condition.
    *
    * @see https://github.com/wooorm/devlop#okvalue-message
    */
   noEmptyTokens?: boolean | null | undefined
+
+  /**
+   * Whether to skip the automatic call to {@linkcode Construct.previous} when
+   * trying a construct.
+   */
+  noPrevious?: boolean | null | undefined
 
   /**
    * Get the current place in the content.
@@ -194,7 +206,9 @@ interface TokenizeContext {
    * The relevant parsing context.
    *
    * Tokenizers typically deal with one content type.\
-   * The parser is the object dealing with it all.
+   * The parser provides methods for creating tokenizers for registered content
+   * types, as well as a fully normalized syntax extension with a
+   * {@linkcode ConstructRecord} for each content type.
    *
    * @see {@linkcode ParseContext}
    */
@@ -208,21 +222,21 @@ interface TokenizeContext {
   previous: Code
 
   /**
-   * Stringify a slice of chunks.
+   * Serialize a list of chunks.
    *
    * @see {@linkcode SerializeChunks}
    */
   serializeChunks: SerializeChunks
 
   /**
-   * Get the text that spans a token (or location).
+   * Serialize the chunks spanning the specified range.
    *
    * @see {@linkcode SliceSerialize}
    */
   sliceSerialize: SliceSerialize
 
   /**
-   * Get the chunks that span a token (or location).
+   * Get the chunks spanning the specified range.
    *
    * @see {@linkcode SliceStream}
    */
@@ -236,7 +250,7 @@ interface TokenizeContext {
   token: CreateToken
 
   /**
-   * Write a slice of chunks.
+   * Write content to the tokenizer.
    *
    * The eos code (`null`) can be used to signal the end of the stream.
    *

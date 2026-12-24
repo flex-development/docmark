@@ -6,9 +6,7 @@
 import type { CodePoint } from '@flex-development/docmark-util-types'
 
 /**
- * A grapheme cluster containing multiple code points.
- *
- * @see {@linkcode CodePoint}
+ * A grapheme cluster containing two or more {@linkcode CodePoint}s.
  */
 type Grapheme = readonly [CodePoint, CodePoint, ...CodePoint[]]
 

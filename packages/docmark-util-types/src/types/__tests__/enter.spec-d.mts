@@ -17,10 +17,10 @@ describe('unit-d:types/Enter', () => {
   })
 
   describe('parameters', () => {
-    it('should be callable with [TokenType, (TokenFields | undefined)?]', () => {
+    it('should be callable with [TokenType, (TokenFields | null | undefined)?]', () => {
       expectTypeOf<TestSubject>()
         .parameters
-        .toEqualTypeOf<[TokenType, (TokenFields | undefined)?]>()
+        .toEqualTypeOf<[TokenType, (TokenFields | null | undefined)?]>()
     })
   })
 

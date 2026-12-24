@@ -24,7 +24,10 @@ import type {
  *  The current place in the content
  * @return {undefined}
  */
-type AfterConsume = (this: TokenizeContext, code: Code,
-  place: Place) => undefined
+type AfterConsume = (
+  this: TokenizeContext,
+  code: Code,
+  place: Place
+) => undefined
 
 export type { AfterConsume as default }

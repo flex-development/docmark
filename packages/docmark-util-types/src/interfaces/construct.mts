@@ -5,7 +5,6 @@
 
 import type {
   ConstructPosition,
-  ConstructRecord,
   Exiter,
   Previous,
   Resolver,
@@ -13,24 +12,19 @@ import type {
 } from '@flex-development/docmark-util-types'
 
 /**
- * An object describing how to tokenize a syntax construct.
+ * Object describing how to tokenize a syntax construct.
  */
 interface Construct {
   /**
-   * Whether the construct, when in a {@linkcode ConstructRecord},
-   * takes precedence over existing constructs for the same character code
-   * when merged.
-   *
-   * The default is that new constructs precede over existing ones.
+   * The insertion position of the construct relative to existing constructs
+   * for the same character code when merging construct records.
    *
    * @see {@linkcode ConstructPosition}
    */
   add?: ConstructPosition | null | undefined
 
   /**
-   * Whether the construct is concrete.
-   *
-   * Concrete constructs cannot be interrupted by other constructs.
+   * Whether the construct cannot be interrupted by other constructs.
    *
    * For example, when parsing a markdown document (containers, such as block
    * quotes and lists) and this construct is parsing fenced code:
@@ -40,7 +34,7 @@ interface Construct {
    * > - list?
    * ````
    *
-   * ...then `- list?` cannot form if the fenced code construct is concrete.
+   * …then `- list?` cannot form if this fenced code construct is concrete.
    *
    * An example of a construct that is not concrete is a GFM table:
    *
@@ -50,15 +44,12 @@ interface Construct {
    * > | b |
    * ````
    *
-   * ...`b` is not part of the table.
+   * …`b` is not part of the table.
    */
   concrete?: boolean | null | undefined
 
   /**
-   * For containers, a continuation construct to parse continued lines.
-   *
-   * A continued line is any line after that first line of an active container.\
-   * An active container may be a comment or markdown `document` construct.
+   * For containers, a continuation construct.
    *
    * Containers are typically parsed in separate phases:\
    * first line ({@linkcode tokenize}), continued lines (`continuation`),
@@ -78,7 +69,9 @@ interface Construct {
   exit?: Exiter | null | undefined
 
   /**
-   * The name of the construct, used to toggle constructs off.
+   * The name of the construct.
+   *
+   * Only named constructs can be disabled.
    *
    * > 👉 **Note**: At markdown content levels,
    * > named constructs must not be {@linkcode partial}.
@@ -86,9 +79,10 @@ interface Construct {
   name?: string | null | undefined
 
   /**
-   * Whether the construct represents a partial construct.
+   * Whether the construct is partial.
    *
-   * A partial construct can never be a `currentConstruct`.
+   * A partial construct does not replace the current construct in the
+   * tokenization context.
    *
    * > 👉 **Note**: At markdown content levels,
    * > partial constructs must not have a {@linkcode name}.
@@ -103,14 +97,14 @@ interface Construct {
   previous?: Previous | null | undefined
 
   /**
-   * Resolve the events parsed by {@linkcode tokenize}.
+   * Handle the events parsed by {@linkcode tokenize}.
    *
    * @see {@linkcode Resolver}
    */
   resolve?: Resolver | null | undefined
 
   /**
-   * Resolve all events when the content is complete, from start to end.
+   * Handle all events when the content is complete, from the start to the end.
    *
    * > 👉 **Note**: Only called if {@linkcode tokenize} is successful at least
    * > once in the content.
@@ -120,8 +114,8 @@ interface Construct {
   resolveAll?: Resolver | null | undefined
 
   /**
-   * Resolve events parsed from the start of content, which may include other
-   * constructs, to the last one parsed by {@linkcode tokenize}.
+   * Handle events parsed from the start of content (which may include other
+   * constructs) to the last one parsed by {@linkcode tokenize}.
    *
    * @see {@linkcode Resolver}
    */

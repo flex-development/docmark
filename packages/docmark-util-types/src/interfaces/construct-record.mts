@@ -9,11 +9,11 @@ import type {
 } from '@flex-development/docmark-util-types'
 
 /**
- * An object containing several construct mapped from their initial codes.
+ * Several constructs, mapped from their initial codes.
  */
 interface ConstructRecord {
   /**
-   * Try tokenizing constructs that start with the specified character code.
+   * The constructs to try for the specified initial character code.
    *
    * @see {@linkcode CodePoint}
    * @see {@linkcode ConstructPack}
@@ -21,7 +21,7 @@ interface ConstructRecord {
   [code: CodePoint]: ConstructPack | null | undefined
 
   /**
-   * Try tokenizing constructs that start with any character code.
+   * The constructs to try for any initial character code.
    *
    * @see {@linkcode ConstructPack}
    */

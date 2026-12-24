@@ -13,6 +13,7 @@ import type {
   FileLike
 } from '@flex-development/docmark-util-types'
 import pathe from '@flex-development/pathe'
+import { ok } from 'devlop'
 import { readSync as read } from 'to-vfile'
 import { beforeAll, describe, expect, it } from 'vitest'
 
@@ -88,6 +89,7 @@ describe('integration:initialize/comment', () => {
     // Setup
     options ??= {}
     options.extensions ??= []
+    ok(Array.isArray(options.extensions), 'expected extensions array')
     options.extensions.unshift(typescript)
 
     // Act

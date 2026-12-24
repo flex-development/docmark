@@ -3,7 +3,7 @@
  * @module docmark-util-types/types/tests/unit-d/Write
  */
 
-import type { Chunk, Event } from '@flex-development/docmark-util-types'
+import type { Event, Writable } from '@flex-development/docmark-util-types'
 import { describe, expectTypeOf, it } from 'vitest'
 import type TestSubject from '../write.mts'
 
@@ -13,8 +13,8 @@ describe('unit-d:types/Write', () => {
   })
 
   describe('parameters', () => {
-    it('should be callable with [Chunk[]]', () => {
-      expectTypeOf<TestSubject>().parameters.toEqualTypeOf<[Chunk[]]>()
+    it('should be callable with [Writable]', () => {
+      expectTypeOf<TestSubject>().parameters.toEqualTypeOf<[Writable]>()
     })
   })
 

@@ -8,8 +8,8 @@ import type { ConstructRecord } from '@flex-development/docmark-util-types'
 /**
  * The position of a construct when merging into a {@linkcode ConstructRecord}.
  *
- * Construct positions determine whether a construct takes precedence over
- * existing constructs for the same character code when merged.
+ * Positions determine where a construct is inserted relative to existing
+ * constructs for the same character code when merging construct records.
  */
 type ConstructPosition = 'after' | 'before'
 

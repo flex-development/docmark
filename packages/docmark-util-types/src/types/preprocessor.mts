@@ -13,7 +13,7 @@ import type {
 } from '@flex-development/docmark-util-types'
 
 /**
- * Turn a code, file, or value into chunks.
+ * Turn input into chunks.
  *
  * @see {@linkcode Chunk}
  * @see {@linkcode Code}
@@ -63,7 +63,7 @@ type Preprocess = {
    *
    * @param {Code | FileLike | Grapheme | Value | undefined} value
    *  The code, file, grapheme, or value to preprocess
-   * @param {Encoding | null | undefined} encoding
+   * @param {Encoding | null | undefined} [encoding]
    *  The character encoding to use when `value`
    *  or its contents is an {@linkcode Uint8Array}
    * @param {false | null | undefined} [end]

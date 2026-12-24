@@ -7,7 +7,7 @@ import type { Marker, Token } from '@flex-development/docmark-util-types'
 import type * as micromark from 'micromark-util-types'
 
 /**
- * State shared between container calls.
+ * State shared between the phases of container tokenization.
  *
  * This interface can be augmented to register custom fields.
  *

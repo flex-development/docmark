@@ -9,7 +9,7 @@ import type {
 } from '@flex-development/docmark-util-types'
 
 /**
- * An initial construct.
+ * A construct that initializes tokenization for a content type.
  *
  * > 👉 **Note**: Like a construct,
  * > but `tokenize` does not accept `ok` or `nok`.

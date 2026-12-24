@@ -1,6 +1,6 @@
 /**
  * @file Type Aliases - TokenType
- * @module docmark-util-types/interfaces/TokenType
+ * @module docmark-util-types/types/TokenType
  */
 
 import type { TokenTypeMap } from '@flex-development/docmark-util-types'

@@ -19,6 +19,8 @@ import type {
 /**
  * Lifecycle hooks.
  *
+ * Hooks are invoked before and after tokenizer operations.
+ *
  * This interface can be augmented to register custom hooks.
  *
  * @example

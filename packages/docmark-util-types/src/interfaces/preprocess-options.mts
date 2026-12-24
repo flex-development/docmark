@@ -19,8 +19,7 @@ interface PreprocessOptions {
    *
    * @see {@linkcode CodeCheck}
    *
-   * @default
-   *  import('@flex-development/mark-util-character').eol
+   * @default import('@flex-development/mark-util-character').eol
    */
   eol?: CodeCheck | null | undefined
 

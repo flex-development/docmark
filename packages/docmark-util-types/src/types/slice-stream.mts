@@ -6,7 +6,7 @@
 import type { Chunk, Position } from '@flex-development/docmark-util-types'
 
 /**
- * Get the chunks that span a token (or location).
+ * Get the chunks spanning the specified `range`.
  *
  * @see {@linkcode Chunk}
  * @see {@linkcode Position}

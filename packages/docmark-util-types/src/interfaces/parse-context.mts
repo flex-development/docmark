@@ -12,6 +12,10 @@ import type {
 /**
  * Context object to assist with parsing.
  *
+ * The context object contains functions for creating tokenization contexts for
+ * registered content types, as well as the full, normalized syntax extension
+ * used during tokenization.
+ *
  * This interface can be augmented to register custom fields.
  *
  * @example
