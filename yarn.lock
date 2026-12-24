@@ -1807,7 +1807,6 @@ __metadata:
     "@flex-development/docmark-util-types": "workspace:1.0.0-alpha.22"
     "@flex-development/mark": "npm:1.0.0-alpha.19"
     "@flex-development/mark-factory-markers": "npm:1.0.0-alpha.6"
-    "@flex-development/mark-util-character": "npm:2.0.0-alpha.6"
   languageName: unknown
   linkType: soft
 

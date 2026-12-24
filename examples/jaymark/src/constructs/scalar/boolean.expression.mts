@@ -3,8 +3,10 @@
  * @module examples/jaymark/constructs/booleanExpression
  */
 
-import factoryMarkers from '@flex-development/docmark-factory-markers'
-import { fromString } from '@flex-development/docmark-factory-markers/utils'
+import {
+  factoryMarkers,
+  fromString
+} from '@flex-development/docmark-factory-markers'
 import type {
   Code,
   Construct,

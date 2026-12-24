@@ -3,7 +3,6 @@
  * @module docmark-factory-markers/factory
  */
 
-import { normalize } from '@flex-development/docmark-factory-markers/utils'
 import { tt } from '@flex-development/docmark-util-symbol'
 import type {
   CodeCheck,
@@ -13,17 +12,23 @@ import type {
   MarkerSequence,
   State
 } from '@flex-development/docmark-util-types'
-import factory from '@flex-development/mark-factory-markers'
+import * as mark from '@flex-development/mark-factory-markers'
+import normalize from './normalize.mts'
 
 /**
  * Create a state that tokenizes a sequence of markers.
  *
  * The returned state consumes each marker in `markers` in order.\
  * Each marker produces a token using the specified token type,
- * or {@linkcode tt.commentMarker} by default.
+ * or {@linkcode tt.commentMarker} by default.\
+ * Markers with a token `type` of `null` are consumed without creating tokens.
  *
- * If the input does not match the expected sequence,
- * tokenization fails without consuming the mismatching character.
+ * If the input fails to match on a required marker, tokenization fails without
+ * consuming the mismatching character code.\
+ * If failure occurs at an optional marker, tokenization terminates successfully
+ * without consuming that character code.
+ *
+ * The `eos` code cannot be consumed as a marker.
  *
  * @see {@linkcode CodeCheck}
  * @see {@linkcode Effects}
@@ -39,7 +44,7 @@ import factory from '@flex-development/mark-factory-markers'
  * @param {State} nok
  *  The failed tokenization state
  * @param {CodeCheck | Markers} markers
- *  The marker matcher, info object, code, or sequence
+ *  The marker matcher, code, info object, or sequence
  * @return {State}
  *  The initial state
  */
@@ -63,7 +68,7 @@ function factoryMarkers(
     type: info.type === undefined ? tt.commentMarker : info.type
   }))
 
-  return factory(effects, ok, nok, info as MarkerSequence)
+  return mark.factoryMarkers(effects, ok, nok, info as MarkerSequence)
 }
 
 export default factoryMarkers

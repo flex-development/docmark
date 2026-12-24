@@ -3,8 +3,10 @@
  * @module examples/jaymark/constructs/numberExpression
  */
 
-import factoryMarkers from '@flex-development/docmark-factory-markers'
-import { fromString } from '@flex-development/docmark-factory-markers/utils'
+import {
+  factoryMarkers,
+  fromString
+} from '@flex-development/docmark-factory-markers'
 import { codes } from '@flex-development/docmark-util-symbol'
 import type {
   Code,

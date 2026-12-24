@@ -4,8 +4,10 @@
  */
 
 import type { Options } from '@flex-development/docmark-factory-block'
-import { factoryMarkers } from '@flex-development/docmark-factory-markers'
-import { normalize } from '@flex-development/docmark-factory-markers/utils'
+import {
+  factoryMarkers,
+  normalize
+} from '@flex-development/docmark-factory-markers'
 import { factorySpace } from '@flex-development/docmark-factory-space'
 import {
   blankLine,

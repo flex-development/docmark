@@ -1,6 +1,6 @@
 /**
  * @file Unit Tests - normalize
- * @module docmark-factory-markers/utils/tests/unit/normalize
+ * @module docmark-factory-markers/tests/unit/normalize
  */
 
 import { codes } from '@flex-development/docmark-util-symbol'
@@ -12,7 +12,7 @@ import type {
 import { beforeAll, describe, expect, it, vi } from 'vitest'
 import testSubject from '../normalize.mts'
 
-describe('unit:utils/normalize', () => {
+describe('unit:normalize', () => {
   let code: Marker
   let check: CodeCheck
 
