@@ -1847,11 +1847,9 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@flex-development/docmark-util-subtokenize@workspace:packages/docmark-util-subtokenize"
   dependencies:
-    "@flex-development/docmark-util-symbol": "workspace:1.0.0-alpha.13"
     "@flex-development/docmark-util-types": "workspace:1.0.0-alpha.22"
     "@flex-development/mark": "npm:1.0.0-alpha.19"
     "@flex-development/mark-util-subtokenize": "npm:1.0.0-alpha.6"
-    devlop: "npm:1.1.0"
   languageName: unknown
   linkType: soft
 
