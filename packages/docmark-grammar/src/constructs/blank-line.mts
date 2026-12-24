@@ -19,14 +19,18 @@ import { bos, eos, whitespace } from '@flex-development/mark-util-character'
 /**
  * The blank line construct.
  *
- * A blank line may start at the beginning of stream or after a new line.
+ * A blank line may start at the beginning of stream, after a line ending,
+ * or after a `commentLinePrefix` token.
  *
  * When parsing comments, and there is no active comment,
  * blank lines are considered opaque content.\
- * Otherwise, leading whitespace is a captured as a `linePrefix`.
+ * Leading whitespace is consumed without emitting a token.\
+ * Otherwise, leading whitespace is captured as a `linePrefix`.
  *
- * This construct is expected to run
- * at the `comment` or `comments` content level.
+ * The terminating line ending or end-of-stream code remains unconsumed.
+ *
+ * This construct is expected to run at the `comment`, `comments`, or `flow`
+ * content level.
  *
  * @category
  *  constructs

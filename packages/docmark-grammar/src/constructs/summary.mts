@@ -24,12 +24,19 @@ import region from './region.mts'
  * across subsequent logical comment lines until another region begins or the
  * end of content is reached.
  *
+ * Blank lines may precede a summary.
+ *
+ * The construct opens a `summary` token and emits an empty `summaryMarker`
+ * token, leaving markdown content unconsumed.
+ *
  * Summary content is not tokenized by this construct,
- * nor its `continuation` construct.
+ * nor its `continuation` construct.\
  * Markdown chunk creation, region-boundary detection, and continuation routing
  * are handled by the `comment` initializer.
  *
  * This construct is expected to run at the `comment` content level.
+ *
+ * `@flex-development/docmark` registers this construct by default.
  *
  * @category
  *  constructs
@@ -85,8 +92,8 @@ function previousSummary(this: TokenizeContext, code: Code): boolean {
  * Markdown content remains unconsumed so the initial `comment` construct can
  * create the corresponding markdown chunk.
  *
- * After a summary is exited, summary content is disabled for the remainder of
- * the current comment stream.
+ * Once a region has been entered, the `comment` initializer prevents another
+ * summary from starting within the same comment stream.
  *
  * @this {TokenizeContext}
  *

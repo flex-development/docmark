@@ -18,7 +18,13 @@ import { ok as assert } from 'devlop'
 /**
  * The trailing whitespace construct.
  *
- * Trailing whitespace may be seen at the end of a line.
+ * Trailing whitespace is recognized when whitespace is immediately followed by
+ * a line ending or end of stream.
+ *
+ * Whitespace is captured as a `whitespace` token with its `_trailing` field set
+ * to `true`.\
+ * If followed by a line ending, the line ending is consumed and captured as a
+ * separate `lineEnding` token.
  *
  * > 👉 **Note**: Blank lines are expected to already be parsed.\
  * > The construct does not check for blank lines before parse attempts.

@@ -23,11 +23,17 @@ import { ok as assert } from 'devlop'
  * checked again at the new position, or the current position if no line prefix
  * is present.
  *
+ * The line prefix is limited to `constants.tabSize - 1` whitespace codes
+ * unless the `codeIndented` construct is disabled.
+ *
+ * Constructs registered for the `comment` content type are attempted using the
+ * tokenizer's construct selection and ordering rules.
+ *
  * The construct fails without consuming any input if no prefixed or unprefixed
  * region can begin.
  *
- * Constructs registered for the `comment` content type are then attempted
- * in extension order.
+ * This construct is expected to run at the `comment` content level,
+ * at the beginning of a logical comment line or at end of stream.
  *
  * @category
  *  constructs

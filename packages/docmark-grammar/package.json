@@ -1,6 +1,6 @@
 {
   "name": "@flex-development/docmark-grammar",
-  "description": "core docmark constructs and utilities",
+  "description": "core docmark constructs",
   "version": "1.0.0-alpha.22",
   "keywords": [
     "commonmark",
@@ -18,7 +18,7 @@
     "tokenizer"
   ],
   "license": "BSD-3-Clause",
-  "homepage": "https://github.com/flex-development/docmark",
+  "homepage": "https://github.com/flex-development/docmark/tree/main/packages/docmark-grammar",
   "repository": {
     "directory": "packages/docmark-grammar",
     "type": "git",

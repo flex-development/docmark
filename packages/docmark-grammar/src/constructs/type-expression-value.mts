@@ -3,7 +3,7 @@
  * @module docmark-grammar/constructs/typeExpressionValue
  */
 
-import { tt } from '@flex-development/docmark-util-symbol'
+import { constants, tt } from '@flex-development/docmark-util-symbol'
 import type {
   Code,
   Effects,
@@ -17,19 +17,28 @@ import { eos } from '@flex-development/mark-util-character'
 /**
  * The type expression value construct.
  *
- * A type expression value represents the contents of a value within a type
- * expression. The value is preserved as-is until the end of the current `type`
- * content stream.
+ * A type expression value represents unparsed type expression content.\
+ * Non-empty content is captured as a single `typeExpressionValue` token until
+ * the end of the current `type` content stream.
  *
- * This construct is expected to run at the `type` content level.
+ * This construct does not interpret or validate type expression syntax.
  *
- * It is `partial` so the enclosing type construct remains the tokenizer's
- * `currentConstruct` while the value is parsed.
+ * It is registered as a fallback construct,
+ * allowing specialized type expression constructs to take precedence.
+ *
+ * This construct is expected to run at the `type` content level.\
+ * It is `partial` so the enclosing type construct remains
+ * the tokenizer's `currentConstruct` while the value is parsed.
+ *
+ * `@flex-development/docmark` registers this construct by default.
+ *
+ * @category
+ *  constructs
  *
  * @const {NamedConstruct & PartialConstruct} typeExpressionValue
  */
 const typeExpressionValue: NamedConstruct & PartialConstruct = {
-  add: 'after',
+  add: constants.addConstructAfter,
   name: tt.typeExpressionValue,
   partial: true,
   tokenize: tokenizeTypeExpressionValue
