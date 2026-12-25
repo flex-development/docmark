@@ -12,7 +12,7 @@
     "ts"
   ],
   "license": "BSD-3-Clause",
-  "homepage": "https://github.com/flex-development/docmark-util-types/tree/main/packages/flex-development/docmark-factory-block",
+  "homepage": "https://github.com/flex-development/docmark/tree/main/packages/docmark-factory-block",
   "repository": {
     "directory": "packages/docmark-factory-block",
     "type": "git",

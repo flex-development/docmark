@@ -24,11 +24,20 @@ interface Options {
    * Whether continued lines can be indented in lieu of an explicit line marker,
    * or a function that returns a boolean indicating as such.
    *
-   * A continued line is any line after that first line of an active comment.\
+   * A continued line is any line after the first line of an active comment.\
    * When indented syntax is enabled, the line marker for a continued line is
    * any character code satisfying the {@linkcode whitespace} predicate.
    *
+   * Indented continuation is only enabled when a line marker is configured.
+   * Leading comment padding is aligned with the middle of the current
+   * comment opener.
+   *
+   * Functions are called with the current tokenization context after the
+   * comment opener has been recognized, before parsing continued lines.
+   *
    * @see {@linkcode AllowIndentedLines}
+   *
+   * @default false
    */
   allowIndentedContinuation?: AllowIndentedLines | boolean | undefined
 
@@ -38,7 +47,9 @@ interface Options {
    * > 👉 **Note**: The construct's `continuation` and `tokenize` properties
    * > will be overridden.\
    * > The `exit` hook is called before the factory's `exit` hook exits the
-   * > block comment.
+   * > block comment.\
+   * > Use {@linkcode finalizeConstruct} to override construct properties after
+   * > the factory has initialized them.
    *
    * @see {@linkcode Construct}
    */
@@ -48,7 +59,8 @@ interface Options {
    * Additional `comment` token fields,
    * or a function that returns the token fields object.
    *
-   * Fields are applied when the token is `enter`ed.
+   * Fields are applied when the token is `enter`ed,
+   * before the comment opener is attempted.
    *
    * @see {@linkcode CreateFields}
    * @see {@linkcode TokenFields}
@@ -58,6 +70,11 @@ interface Options {
   /**
    * Finalize the block comment construct.
    *
+   * Functions are called after the factory has initialized the construct's
+   * properties and before the construct is returned.
+   *
+   * The construct may be modified in place.
+   *
    * @see {@linkcode ContinuableConstruct}
    * @see {@linkcode FinalizeConstruct}
    */
@@ -66,13 +83,20 @@ interface Options {
   /**
    * The markers configuration, or a function that returns the configuration.
    *
+   * Factory functions are called with the current tokenization context when the
+   * comment opener is attempted.
+   *
    * @see {@linkcode CreateMarkersPack}
    * @see {@linkcode MarkersPack}
    */
   markers: CreateMarkersPack | MarkersPack
 
   /**
-   * Check whether a block comment is allowed at the current position.
+   * Check whether block comment recognition
+   * should be skipped at the current position.
+   *
+   * Returning `true` causes the construct to fail before entering a `comment`
+   * token or consuming any character codes.
    *
    * @see {@linkcode SkipComment}
    */

@@ -20,8 +20,10 @@ import type {
  * @return {MarkerInfo}
  *  The info representing the last marker in `sequence`
  */
-function finalMarker(this: void,
-  sequence: MarkerSequence | MarkerSequence[0]): MarkerInfo {
+function finalMarker(
+  this: void,
+  sequence: MarkerSequence | MarkerSequence[0]
+): MarkerInfo {
   if (Array.isArray(sequence)) return finalMarker(sequence.at(-1)!)
   return typeof sequence === 'object' ? sequence : { code: sequence }
 }

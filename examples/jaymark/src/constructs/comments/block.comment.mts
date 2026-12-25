@@ -81,15 +81,12 @@ const blockComment: ContinuableConstruct = factoryBlockComment({
    */
   markers(this: TokenizeContext): MarkersPack {
     return {
-      closer: [
-        { code: codes.asterisk, type: tt.commentMarker },
-        { code: codes.slash, type: tt.commentMarker }
-      ],
-      line: { code: codes.asterisk, type: tt.commentMarker },
+      closer: [codes.asterisk, codes.slash],
+      line: codes.asterisk,
       opener: [
-        { code: codes.slash, type: tt.commentMarker },
-        { code: codes.asterisk, type: tt.commentMarker },
-        { code: codes.asterisk, optional: true, type: tt.commentMarker }
+        codes.slash,
+        codes.asterisk,
+        { code: codes.asterisk, optional: true }
       ]
     }
   },
@@ -104,8 +101,6 @@ const blockComment: ContinuableConstruct = factoryBlockComment({
    */
   skipComment(this: TokenizeContext): boolean {
     assert(this.parser.constructs.settings, 'expected parser settings')
-
-    // comment not allowed at the current position.
     return !!this.parser.skipComment
   }
 })

@@ -31,6 +31,7 @@ import type {
 } from '@flex-development/docmark-util-types'
 import { eos, whitespace } from '@flex-development/mark-util-character'
 import { ok as assert } from 'devlop'
+import type Configuration from './interfaces/configuration.mts'
 import finalMarker from './internal/final-marker.mts'
 import firstMarker from './internal/first-marker.mts'
 
@@ -38,6 +39,17 @@ export default factoryBlockComment
 
 /**
  * Create a construct that tokenizes block comments.
+ *
+ * The returned construct handles comment openers, continued lines,
+ * comment line prefixes, and comment closers.
+ *
+ * Comment content is emitted as `chunkComment` tokens for further parsing at
+ * the `comment` content level.\
+ * Chunk linking and content tokenization are handled by the parent initializer.
+ *
+ * End of stream can terminate an open comment without a recognized closer.
+ *
+ * The construct is intended to be registered at the `comments` content level.
  *
  * @see {@linkcode ContinuableConstruct}
  * @see {@linkcode Options}
@@ -99,19 +111,6 @@ function factoryBlockComment<T extends ContinuableConstruct>(
   }
 
   /**
-   * The trailing comment closer construct.
-   *
-   * A trailing comment closer consists of whitespace followed by a comment
-   * closer.
-   *
-   * @const {PartialConstruct} trailingCommentCloser
-   */
-  const trailingCommentCloser: PartialConstruct = {
-    partial: true,
-    tokenize: tokenizeTrailingCommentCloser
-  }
-
-  /**
    * The default comment line prefix construct.
    *
    * A default comment line prefix may contain leading comment padding, a single
@@ -157,32 +156,52 @@ function factoryBlockComment<T extends ContinuableConstruct>(
   }
 
   /**
-   * Whether continued lines can be indented in lieu of an explicit marker.
+   * The active block comment configuration for each tokenizer.
    *
-   * @var {boolean | undefined} allowIndentedContinuation
+   * @const {WeakMap<Effects, Configuration>} configurations
    */
-  let allowIndentedContinuation: boolean | undefined
+  const configurations: WeakMap<Effects, Configuration> = new WeakMap()
 
   /**
-   * Record where each key is a marker type and each value is an info object
-   * representing the first marker in a registered marker sequence.
+   * The trailing comment closer construct.
    *
-   * @var {Record<keyof Omit<MarkersPack, 'line'>, MarkerInfo>} fm
-   */
-  let fm: Record<keyof Omit<MarkersPack, 'line'>, MarkerInfo>
-
-  /**
-   * The markers configuration.
+   * A trailing comment closer consists of whitespace followed by a comment
+   * closer.
    *
-   * @var {MarkersPack} markers
+   * @const {PartialConstruct} trailingCommentCloser
    */
-  let markers: MarkersPack
+  const trailingCommentCloser: PartialConstruct = {
+    partial: true,
+    tokenize: tokenizeTrailingCommentCloser
+  }
 
   // finalize the block comment construct.
   // this is where users can override the default construct properties.
   options.finalizeConstruct?.(blockComment)
 
   return blockComment as T
+
+  /**
+   * Get the active block comment configuration.
+   *
+   * @this {void}
+   *
+   * @param {Effects} effects
+   *  The context object used to transition the state machine
+   * @return {Configuration}
+   *  The active block comment configuration
+   */
+  function conf(this: void, effects: Effects): Configuration {
+    /**
+     * The active block comment configuration.
+     *
+     * @const {Configuration | undefined} config
+     */
+    const config: Configuration | undefined = configurations.get(effects)
+
+    assert(config, 'expected block comment configuration')
+    return config
+  }
 
   /**
    * Exit the comment container.
@@ -250,9 +269,9 @@ function factoryBlockComment<T extends ContinuableConstruct>(
     /**
      * Attempt to begin a block comment.
      *
-     * The comment container is entered before the opener is attempted.
+     * The comment container is entered before the opener is attempted,
+     * unless comment recognition is skipped at the current position.
      * If the opener fails, the construct fails.
-     * This is the only failure point.
      *
      * @example
      *  ```markdown
@@ -365,17 +384,26 @@ function factoryBlockComment<T extends ContinuableConstruct>(
       // comment terminated by end of stream.
       if (eos(code)) return ok(code)
 
+      /**
+       * The active block comment configuration.
+       *
+       * @const {Configuration} config
+       */
+      const config: Configuration = conf(effects)
+
       // determine if continued lines can be indented.
-      allowIndentedContinuation = !!options.allowIndentedContinuation
+      config.allowIndentedContinuation = !!options.allowIndentedContinuation
 
       // check if continued lines can be indented.
       // call the user's `allowIndentedContinuation` predicate.
       if (typeof options.allowIndentedContinuation === 'function') {
-        allowIndentedContinuation = options.allowIndentedContinuation.call(self)
+        config.allowIndentedContinuation = options
+          .allowIndentedContinuation
+          .call(self)
       }
 
       // lines cannot be indented if there are no configured line markers.
-      allowIndentedContinuation &&= markers.line !== undefined
+      config.allowIndentedContinuation &&= config.markers.line !== undefined
 
       // the `commentOpener` construct captured trailing whitespace.
       // the entirety of the first line has been consumed.
@@ -395,7 +423,7 @@ function factoryBlockComment<T extends ContinuableConstruct>(
       }
 
       // check for comment closer sequence before starting chunk.
-      // on failure, capture any whitespace so its not considered a line prefix.
+      // on failure, capture whitespace so it is not considered a line prefix.
       if (whitespace(code)) {
         return effects.attempt(
           commentCloser,
@@ -447,7 +475,7 @@ function factoryBlockComment<T extends ContinuableConstruct>(
      * Continue the first comment chunk.
      *
      * Content is consumed through the end of the current line.
-     * A possible closer is checked before {@linkcode fm.closer} or a whitespace
+     * A possible closer is checked before its first marker or a whitespace code
      * is committed to the chunk.
      *
      * At a line ending, the chunk is closed.
@@ -687,7 +715,7 @@ function factoryBlockComment<T extends ContinuableConstruct>(
      * Attempt to begin an unmarked comment line.
      *
      * Indented continuation is attempted only when enabled
-     * and a line marker ({@linkcode markers.line}) is configured.\
+     * and a line marker (`markers.line`) is configured.\
      * A padding-only prefix is attempted otherwise.
      *
      * @this {void}
@@ -702,7 +730,7 @@ function factoryBlockComment<T extends ContinuableConstruct>(
       // on success, try starting a new comment chunk.
       // the attempt fails if the indent is missing,
       // but can also succeed at an unprefixed blank line.
-      if (allowIndentedContinuation) {
+      if (conf(effects).allowIndentedContinuation) {
         return effects.attempt(
           commentLinePrefixIndented,
           afterIndent,
@@ -1040,16 +1068,33 @@ function factoryBlockComment<T extends ContinuableConstruct>(
        */
       let sequence: MarkersPack['opener']
 
-      // initialize the markers configuration.
-      markers = typeof options.markers === 'function'
+      /**
+       * The markers configuration.
+       *
+       * @const {MarkersPack} markers
+       */
+      const markers: MarkersPack = typeof options.markers === 'function'
         ? options.markers.call(self)
         : options.markers
 
-      // initialize first markers map.
-      fm = {
+      /**
+       * Record where each key is a marker type and each value is an info object
+       * representing the first marker in a registered marker sequence.
+       *
+       * @const {Configuration['fm']} fm
+       */
+      const fm: Configuration['fm'] = {
         closer: firstMarker(markers.closer),
         opener: firstMarker(markers.opener)
       }
+
+      // initialize the block comment configuration for the current tokenizer.
+      // the indentation setting is determined after the opener is recognized.
+      configurations.set(effects, {
+        allowIndentedContinuation: false,
+        fm,
+        markers
+      })
 
       // get the opening marker sequence and the last marker in the sequence.
       sequence = markers.opener
@@ -1083,8 +1128,8 @@ function factoryBlockComment<T extends ContinuableConstruct>(
      * Check for overlap between the last comment marker and a comment closer.
      *
      * The comment closer is considered to be overlapping when the last marker
-     * code in {@linkcode markers.opener} is optional and equal to the first
-     * configured marker code in {@linkcode markers.closer}.
+     * code in `markers.opener` is optional and equal to the first configured
+     * marker code in `markers.closer`.
      *
      * @example
      *  ```markdown
@@ -1100,6 +1145,8 @@ function factoryBlockComment<T extends ContinuableConstruct>(
      *  The next state
      */
     function maybeMarker(this: void, code: Code): State | undefined {
+      const { fm } = conf(effects)
+
       // cannot start an overlapping comment closer.
       // finish the comment opener normally.
       if (code !== fm.closer.code) return afterMarkers(code)
@@ -1268,6 +1315,8 @@ function factoryBlockComment<T extends ContinuableConstruct>(
      *  The next state
      */
     function startCloser(this: void, code: Code): State | undefined {
+      const { markers } = conf(effects)
+
       effects.enter(tt.commentCloser)
       return factoryMarkers(effects, after, nok, markers.closer)(code)
     }
@@ -1421,13 +1470,14 @@ function factoryBlockComment<T extends ContinuableConstruct>(
      */
     function prefixBefore(this: void, code: Code): State | undefined {
       assert(self.eol(self.previous), 'expected to be at beginning of line')
+      const { fm } = conf(effects)
 
       // try starting the comment line prefix.
       // the current `code` cannot begin a comment closer.
       if (code !== fm.closer.code) return prefixStart(code)
 
-      // succeed without consuming any input or producing any events
-      // if a comment closer can begin at the current position.
+      // attempt to capture a comment closer at the current position.
+      // if successful, mark the comment container for closure.
       // otherwise, try starting the comment line prefix.
       return effects.attempt(commentCloser, closeComment, prefixStart)(code)
     }
@@ -1446,6 +1496,9 @@ function factoryBlockComment<T extends ContinuableConstruct>(
      *  The next state
      */
     function prefixStart(this: void, code: Code): State | undefined {
+      const { markers } = conf(effects)
+
+      // start the comment line prefix.
       effects.enter(tt.commentLinePrefix)
 
       /**
@@ -1595,7 +1648,7 @@ function factoryBlockComment<T extends ContinuableConstruct>(
       assert(self.containerState, 'expected `containerState` inside comment')
       assert(self.containerState.opener, 'expected comment opener token')
       assert(self.containerState.openerWidth, 'expected comment opener width')
-      assert(markers.line !== undefined, 'expected line marker config')
+      assert(conf(effects).markers.line !== undefined, 'expected line marker')
 
       // try capturing the indent.
       if (whitespace(code)) return prefixStart(code)
