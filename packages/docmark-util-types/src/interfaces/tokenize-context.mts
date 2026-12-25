@@ -39,13 +39,6 @@ import type { Debugger } from 'debug'
  */
 interface TokenizeContext {
   /**
-   * Whether trailing whitespace is sensitive and allowed when tokenizing `text`
-   * or `string` content.\
-   * Normally, trailing spaces and tabs are dropped.
-   */
-  _contentTypeTextTrailing?: boolean | undefined
-
-  /**
    * Whether the tokenizer is tokenizing the first content of a list item
    * construct.
    *

@@ -133,5 +133,4 @@ ignore:
 profiling:
   critical_files_paths:
     - packages/docmark/src/initialize/*.mts
-    - packages/docmark-util-combine-extensions/src/index.mts
-    - packages/docmark-util-subtokenize/src/subcontent.mts
+    - packages/docmark/src/internal/write-comment.mts

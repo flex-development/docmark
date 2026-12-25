@@ -94,9 +94,8 @@ function resolveBlockComment(this: void, events: Event[]): Event[] {
     ok(events[index], 'expected `events[index]`')
     const [event, token, self] = events[index]!
 
-    // determine if a block comment is a docblock.
-    // the `source` initializer hoists this information via `containerState`
-    // using the `documentation` property.
+    // determine if a block comment represents a documentation comment.
+    // the comment opener is available via `containerState`.
     if (
       event === ev.enter &&
       token.type === tt.comment &&

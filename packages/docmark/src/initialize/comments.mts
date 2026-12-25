@@ -21,6 +21,7 @@ import type {
 } from '@flex-development/docmark-util-types'
 import { bos, eos, whitespace } from '@flex-development/mark-util-character'
 import { ok as assert } from 'devlop'
+import writeComment from '../internal/write-comment.mts'
 
 /**
  * The initial source comments construct.
@@ -30,9 +31,10 @@ import { ok as assert } from 'devlop'
  * `comments` level.
  * These constructs determine where comments begin and end.
  *
- * Content not consumed by a registered comment construct is consumed as opaque
- * source language input and is not represented directly in the resulting event
- * stream.
+ * Content not consumed by a registered comment construct is emitted as opaque
+ * source language chunks (`chunkLanguage` tokens).\
+ * When a `language` initializer is registered, these chunks are replaced
+ * during postprocessing by events produced by the source language tokenizer.
  *
  * Each discovered comment delegates its content to a child `comment` tokenizer,
  * keeping comment parsing independent from the surrounding source language.
@@ -743,44 +745,17 @@ function tokenizeComments(this: TokenizeContext, effects: Effects): State {
       construct.exit.call(self, effects)
     }
 
-    // sync stream positions.
-    // this is required for proper token positions at the `language` level.
-    // also needed for `subtokenize` to properly replace chunks.
-    if (self.containerState?.comment && language) {
-      /**
-       * The chunks spanning the current comment token.
-       *
-       * @const {Chunk[]} chunks
-       */
-      const chunks: Chunk[] = self.sliceStream(self.containerState.comment)
-
-      // propagate comments as stream breaks to the `language` tokenizer.
-      for (const chunk of chunks) {
-        assert(!eos(chunk), 'did not expect `codes.eos`')
-
-        // write a line ending directly.
-        // the code is written even though it is comment content so that custom
-        // `language` tokenizers advance position correctly.
-        // custom `language` initializers are responsible for checking if the
-        // line ending is inside a comment.
-        // because transient parsing state hasn't been cleared yet, this can be
-        // done by checking `self.parser.activeComment`, or for a more targeted
-        // check, `self.parser.activeComment && eol(code)`.
-        if (typeof chunk === 'number') {
-          assert(self.eol(chunk), 'expected line ending')
-          language.write([chunk])
-          continue
-        }
-
-        // write string chunks as a series of stream breaks.
-        // a stream break means an active comment has been encountered.
-        // the child `language` tokenizer is preconfigured to advance position.
-        for (const char of chunk) {
-          language.write([codes.break])
-          void char
-        }
-      }
-    }
+    // write the active comment to the source `language` tokenizer.
+    // this is required for both proper token positions at the `language` level,
+    // and for `subtokenize` to properly replace chunks.
+    // comments are propagated to the source `language` tokenizer as series of
+    // stream breaks and line endings.
+    // line endings are comment content, but preserved and written directly so
+    // the `language` tokenizer advances position correctly.
+    // other chunks are written as a series of stream breaks.
+    // language tokenizers are configured to advance position at stream breaks
+    // by default.
+    if (self.containerState?.comment && language) writeComment(self, language)
 
     // get ready for the next comment.
     self.currentConstruct = undefined
@@ -855,7 +830,8 @@ function tokenizeComments(this: TokenizeContext, effects: Effects): State {
    *
    * Ordinary characters are serialized into a single-character chunk before
    * being written.\
-   * Line endings and end-of-stream are written directly as character codes.
+   * Stream sentinels, line endings, and end-of-stream are written directly
+   * as character codes.
    *
    * @this {void}
    *
@@ -961,8 +937,11 @@ function tokenizeComments(this: TokenizeContext, effects: Effects): State {
       language.place.offset = now.offset
 
       // write the chunk to the child stream.
-      if (self.eol(chunk) || eos(chunk)) language.write([chunk])
-      else language.write([self.serializeChunks([chunk])])
+      if (eos(chunk) || chunk < codes.nul || self.eol(chunk)) {
+        language.write([chunk])
+      } else {
+        language.write([self.serializeChunks([chunk])])
+      }
     }
 
     return void chunk

@@ -14,8 +14,11 @@ export default postprocess
 /**
  * Postprocess events.
  *
- * This function repeatedly calls {@linkcode subtokenize} until all embedded
- * content is parsed, then resolves containers.
+ * This function repeatedly calls {@linkcode subtokenize}
+ * until no further embedded content can be tokenized, then resolves containers.
+ *
+ * End-of-content ({@linkcode tt.eoc}) events preceding the actual end of the
+ * event stream are removed.
  *
  * @todo remove trailing blank lines when indented syntax is enabled
  *

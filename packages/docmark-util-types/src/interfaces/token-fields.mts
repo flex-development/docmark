@@ -47,13 +47,6 @@ interface TokenFields {
   _container?: boolean | undefined
 
   /**
-   * When {@linkcode contentType} is `string` or `text`, whether trailing
-   * whitespace is sensitive and allowed.\
-   * Normally, trailing spaces and tabs are dropped.
-   */
-  _contentTypeTextTrailing?: boolean | undefined
-
-  /**
    * Whether a link opening cannot be used because links are incorrect.
    */
   _inactive?: boolean | undefined

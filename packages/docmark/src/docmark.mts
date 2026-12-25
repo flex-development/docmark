@@ -21,6 +21,14 @@ export default docmark
 /**
  * Create an event stream.
  *
+ * The algorithm has three phases:
+ *
+ * 1. Preprocess the input `value`
+ * 2. Run the appropriate content-level parser
+ * 3. Postprocess the resulting events
+ *
+ * By default, the `comments` parser is used.
+ *
  * @see {@linkcode Encoding}
  * @see {@linkcode Event}
  * @see {@linkcode FileLike}
@@ -49,6 +57,14 @@ function docmark(
 /**
  * Create an event stream.
  *
+ * The algorithm has three phases:
+ *
+ * 1. Preprocess the input `value`
+ * 2. Run the appropriate content-level parser
+ * 3. Postprocess the resulting events
+ *
+ * By default, the `comments` parser is used.
+ *
  * @see {@linkcode Event}
  * @see {@linkcode FileLike}
  * @see {@linkcode Options}
@@ -71,6 +87,14 @@ function docmark(
 
 /**
  * Create an event stream.
+ *
+ * The algorithm has three phases:
+ *
+ * 1. Preprocess the input `value`
+ * 2. Run the appropriate content-level parser
+ * 3. Postprocess the resulting events
+ *
+ * By default, the `comments` parser is used.
  *
  * @see {@linkcode Encoding}
  * @see {@linkcode Event}

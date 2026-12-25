@@ -380,9 +380,12 @@ function resolveLineSuffixes(this: void, events: Event[]): Event[] {
           /**
            * The start point of the new token.
            *
+           * If the line suffix spans the entire data token, the start point
+           * of the data token is reused.
+           *
            * @const {Place} start
            */
-          const start: Place = {
+          const start: Place = chunkIndex < 0 ? { ...data.start } : {
             line: data.end.line,
             // eslint-disable-next-line sort-keys
             column: data.end.column - size,

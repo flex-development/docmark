@@ -49,6 +49,9 @@ comment parser with support for markdown, positional info, and concrete tokens.
 The parser is implemented as a state machine that emits concrete tokens with positional info.\
 External tools and libraries can turn these tokens into different things.
 
+Comment recognition, comment regions, and embedded content parsing can be extended or customized.\
+Source language integration is optional.
+
 ## When should I use this?
 
 **TODO**: when should i use this?

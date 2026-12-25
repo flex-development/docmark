@@ -33,12 +33,6 @@ describe('unit-d:interfaces/TokenFields', () => {
       .toEqualTypeOf<boolean | undefined>()
   })
 
-  it('should match [_contentTypeTextTrailing?: boolean | undefined]', () => {
-    expectTypeOf<TestSubject>()
-      .toHaveProperty('_contentTypeTextTrailing')
-      .toEqualTypeOf<boolean | undefined>()
-  })
-
   it('should match [_inactive?: boolean | undefined]', () => {
     expectTypeOf<TestSubject>()
       .toHaveProperty('_inactive')

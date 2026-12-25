@@ -26,12 +26,6 @@ import { describe, expectTypeOf, it } from 'vitest'
 import type TestSubject from '../tokenize-context.mts'
 
 describe('unit-d:interfaces/TokenizeContext', () => {
-  it('should match [_contentTypeTextTrailing?: boolean | undefined]', () => {
-    expectTypeOf<TestSubject>()
-      .toHaveProperty('_contentTypeTextTrailing')
-      .toEqualTypeOf<boolean | undefined>()
-  })
-
   it('should match [_gfmTasklistFirstContentOfListItem?: boolean | undefined]', () => {
     expectTypeOf<TestSubject>()
       .toHaveProperty('_gfmTasklistFirstContentOfListItem')

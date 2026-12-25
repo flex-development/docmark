@@ -1,6 +1,6 @@
 {
   "name": "@flex-development/docmark",
-  "description": "commonmark compliant documentation parser with positional info and concrete tokens",
+  "description": "commonmark compliant comment parser with positional info and concrete tokens",
   "version": "1.0.0-alpha.24",
   "keywords": [
     "comment",
@@ -27,7 +27,7 @@
     "unified"
   ],
   "license": "BSD-3-Clause",
-  "homepage": "https://github.com/flex-development/docmark",
+  "homepage": "https://github.com/flex-development/docmark/tree/main/packages/docmark",
   "repository": {
     "directory": "packages/docmark",
     "type": "git",

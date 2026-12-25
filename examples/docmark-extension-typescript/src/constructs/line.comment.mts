@@ -3,7 +3,7 @@
  * @module examples/docmark-extension-typescript/constructs/lineComment
  */
 
-import factory from '@flex-development/docmark-factory-line'
+import { factoryLineComment } from '@flex-development/docmark-factory-line'
 import { codes } from '@flex-development/docmark-util-symbol'
 import type {
   ContinuableConstruct
@@ -16,7 +16,7 @@ import type {
  *
  * @const {ContinuableConstruct} lineComment
  */
-const lineComment: ContinuableConstruct = factory({
+const lineComment: ContinuableConstruct = factoryLineComment({
   markers: [codes.slash, codes.slash]
 })
 

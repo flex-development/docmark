@@ -3,13 +3,11 @@
  * @module docmark/initialize/tests/integration/markdown
  */
 
+import fixLineSuffixes from '#tests/utils/fix-line-suffixes'
 import fixSkipPositions from '#tests/utils/fix-skip-positions'
 import { parse, postprocess, preprocess } from '@flex-development/docmark'
 import { constants, tt } from '@flex-development/docmark-util-symbol'
-import type {
-  Chunk,
-  FileLike
-} from '@flex-development/docmark-util-types'
+import type { Chunk, FileLike } from '@flex-development/docmark-util-types'
 import pathe from '@flex-development/pathe'
 import { ksort } from '@flex-development/tutils'
 import { commonmark } from 'commonmark.json'
@@ -51,7 +49,7 @@ describe('integration:initialize/markdown', () => {
     ): mut.Event[] {
       return fixSkipPositions(
         micromark.postprocess(
-          micromark.parse(options)
+          fixLineSuffixes(micromark.parse(options))
             .document()
             .write(micromark.preprocess()(file.value, undefined, true))
         )

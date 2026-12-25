@@ -253,7 +253,8 @@ describe('integration:parse', () => {
     it.each<Case>([
       ['01.json5'],
       ['02.json5'],
-      ['03.json5']
+      ['03.json5'],
+      ['04.json5']
     ])('should parse files (%j)', path => {
       void test('files/' + path)
     })
