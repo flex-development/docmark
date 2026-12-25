@@ -1857,7 +1857,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@flex-development/docmark-util-symbol@workspace:packages/docmark-util-symbol"
   dependencies:
-    "@flex-development/mark-util-symbol": "npm:1.0.0-alpha.17"
+    "@flex-development/mark-util-symbol": "npm:3.1.0"
     micromark-util-symbol: "npm:2.0.1"
   languageName: unknown
   linkType: soft
@@ -2259,6 +2259,13 @@ __metadata:
   version: 1.0.0-alpha.17
   resolution: "@flex-development/mark-util-symbol@npm:1.0.0-alpha.17"
   checksum: 10/03ff95e2fc745f3d53bb2daa4091d21938e4320cb7a1cd89c7a20e9e26d2144af512718b79b42b68a08c28374ae1b849ef8c463e316536d5bc3befeb4179719b
+  languageName: node
+  linkType: hard
+
+"@flex-development/mark-util-symbol@npm:3.1.0":
+  version: 3.1.0
+  resolution: "@flex-development/mark-util-symbol@npm:3.1.0"
+  checksum: 10/5fbdbdfbc89011ab7389d4216dbaa5ef40f82c6dfd7e7694155d35d3f1b3d248d5ac7806a7b448c6c97b7075b79b69603599bb07b439e3de4498c27675f7d262
   languageName: node
   linkType: hard
 
