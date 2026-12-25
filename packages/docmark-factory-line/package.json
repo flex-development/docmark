@@ -14,7 +14,7 @@
     "yaml"
   ],
   "license": "BSD-3-Clause",
-  "homepage": "https://github.com/flex-development/docmark-util-types/tree/main/packages/flex-development/docmark-factory-line",
+  "homepage": "https://github.com/flex-development/docmark/tree/main/packages/docmark-factory-line",
   "repository": {
     "directory": "packages/docmark-factory-line",
     "type": "git",

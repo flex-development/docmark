@@ -15,6 +15,7 @@ import type {
   Effects,
   Event,
   Markers,
+  MarkerSequence,
   PartialConstruct,
   State,
   Token,
@@ -22,11 +23,21 @@ import type {
 } from '@flex-development/docmark-util-types'
 import { eos, whitespace } from '@flex-development/mark-util-character'
 import { ok as assert } from 'devlop'
+import type Configuration from './interfaces/configuration.mts'
 
 export default factoryLineComment
 
 /**
  * Create a construct that tokenizes line comments.
+ *
+ * The returned construct handles comment openers, continued lines,
+ * and comment line prefixes.
+ *
+ * Comment content is emitted as `chunkComment` tokens for further parsing at
+ * the `comment` content level.\
+ * Chunk linking and content tokenization are handled by the parent initializer.
+ *
+ * The construct is intended to be registered at the `comments` content level.
  *
  * @see {@linkcode ContinuableConstruct}
  * @see {@linkcode Options}
@@ -68,31 +79,39 @@ function factoryLineComment<T extends ContinuableConstruct>(
   }
 
   /**
-   * Whether continued lines can be indented in lieu of explicit markers.
+   * The active line comment configuration for each tokenizer.
    *
-   * @var {boolean | undefined} allowIndentedContinuation
+   * @const {WeakMap<Effects, Configuration>} configurations
    */
-  let allowIndentedContinuation: boolean | undefined
-
-  /**
-   * The continuation line markers configuration.
-   *
-   * @var {Markers | undefined} continuationMarkers
-   */
-  let continuationMarkers: Markers | undefined
-
-  /**
-   * The default line markers configuration.
-   *
-   * @var {Markers | undefined} markers
-   */
-  let markers: Markers | undefined
+  const configurations: WeakMap<Effects, Configuration> = new WeakMap()
 
   // finalize the line comment construct.
   // this is where users can override the default construct properties.
   options.finalizeConstruct?.(lineComment)
 
   return lineComment as T
+
+  /**
+   * Get the active line comment configuration.
+   *
+   * @this {void}
+   *
+   * @param {Effects} effects
+   *  The context object used to transition the state machine
+   * @return {Configuration}
+   *  The active line comment configuration
+   */
+  function conf(this: void, effects: Effects): Configuration {
+    /**
+     * The active line comment configuration.
+     *
+     * @const {Configuration | undefined} config
+     */
+    const config: Configuration | undefined = configurations.get(effects)
+
+    assert(config, 'expected line comment configuration')
+    return config
+  }
 
   /**
    * Exit the comment container.
@@ -162,14 +181,6 @@ function factoryLineComment<T extends ContinuableConstruct>(
      *  > |if (!eol(self.previous)) return beforeMarkdown(code)␊
      *  ```
      *
-     * @example
-     *  ```markdown
-     *  > |// continuation construct did not consume entire line.␊
-     *  > |// start markdown chunk from current point in the stream.␊
-     *     ^
-     *  > |if (!eol(self.previous)) return beforeMarkdown(code)␊
-     *  ```
-     *
      * @this {void}
      *
      * @param {Code} code
@@ -201,6 +212,7 @@ function factoryLineComment<T extends ContinuableConstruct>(
       // speculative continuation yields an open `commentLinePrefix` token with
       // leading comment padding already captured.
       // the current continuation line markers will be captured next.
+      const { continuationMarkers } = conf(effects)
       assert(continuationMarkers !== undefined, 'expected continuation markers')
 
       /**
@@ -398,10 +410,21 @@ function factoryLineComment<T extends ContinuableConstruct>(
       assert(self.containerState, 'expected `containerState` inside comment')
       assert(!self.containerState.open, 'did not expect open comment container')
 
-      // get the default marker configuration.
-      markers = typeof options.markers === 'function'
+      /**
+       * The default line markers configuration.
+       *
+       * @const {Markers} markers
+       */
+      const markers: Markers = typeof options.markers === 'function'
         ? options.markers.call(self)
         : options.markers
+
+      // initialize the line comment configuration.
+      configurations.set(effects, {
+        allowIndentedContinuation: false,
+        continuationMarkers: undefined,
+        markers
+      })
 
       // the comment container is fresh.
       // markers are captured inside a `commentOpener` token.
@@ -455,16 +478,22 @@ function factoryLineComment<T extends ContinuableConstruct>(
       // mark the comment container as open.
       self.containerState.open = true
 
-      // reset the current continuation markers.
-      continuationMarkers = undefined
+      /**
+       * The active line comment configuration.
+       *
+       * @const {Configuration} config
+       */
+      const config: Configuration = conf(effects)
 
       // determine if continued lines can be indented.
-      allowIndentedContinuation = !!options.allowIndentedContinuation
+      config.allowIndentedContinuation = !!options.allowIndentedContinuation
 
       // check if continued lines can be indented.
       // call the user's `allowIndentedContinuation` predicate.
       if (typeof options.allowIndentedContinuation === 'function') {
-        allowIndentedContinuation = options.allowIndentedContinuation.call(self)
+        config.allowIndentedContinuation = options
+          .allowIndentedContinuation
+          .call(self)
       }
 
       // capture optional padding following the opener.
@@ -554,7 +583,7 @@ function factoryLineComment<T extends ContinuableConstruct>(
       assert(!eos(code), 'did not expect end of stream')
 
       // indented continuation line not allowed here.
-      if (!allowIndentedContinuation) return nok(code)
+      if (!conf(effects).allowIndentedContinuation) return nok(code)
 
       // indented syntax allowed, but no indent.
       // succeed at blank line, but fail if indent cannot otherwise begin.
@@ -580,11 +609,12 @@ function factoryLineComment<T extends ContinuableConstruct>(
      * A valid line marker for an indented continued line is any character code
      * that satisfies the {@linkcode whitespace} predicate.
      *
-     * The continuation line marker sequence, {@linkcode continuationMarkers},
-     * is derived from the width of the active comment opener.\
+     * The continuation line marker sequence,
+     * ({@linkcode Configuration.continuationMarkers}), is derived from the
+     * width of the active comment opener.\
      * The first marker is required; all remaining markers are optional.
      * This means an indented continuation line has an indentation size anywhere
-     * in the inclusive range `[1,self.containerState.openerWidth]`.
+     * in the inclusive range `[1, self.containerState.openerWidth]`.
      *
      * The {@linkcode lineComment} construct is attempted from the current point
      * in the stream after building the continuation line marker sequence.
@@ -651,11 +681,20 @@ function factoryLineComment<T extends ContinuableConstruct>(
         self.events.length -= 2 // adjust event list length to drop events.
       }
 
+      /**
+       * The continuation line marker sequence.
+       *
+       * @const {MarkerSequence} continuationMarkers
+       */
+      const continuationMarkers: MarkerSequence = [whitespace]
+
       // populate the continuation line marker sequence.
       // the first marker is required; all other markers are optional.
-      continuationMarkers = [whitespace]
       continuationMarkers.length = self.containerState.openerWidth
       continuationMarkers.fill({ code: whitespace, optional: true }, 1)
+
+      // update the continuation markers configuration.
+      conf(effects).continuationMarkers = continuationMarkers
 
       // use `lineComment` to finish out the continuation attempt.
       // the new marker sequence will be used, not `options.markers`.
@@ -805,13 +844,18 @@ function factoryLineComment<T extends ContinuableConstruct>(
      *  The next state
      */
     function afterLeadingPadding(this: void, code: Code): State | undefined {
-      assert(typeof markers !== 'undefined', 'expected `markers` configuration')
+      /**
+       * The active line comment configuration.
+       *
+       * @const {Configuration} config
+       */
+      const config: Configuration = conf(effects)
 
       // use the default markers configuration.
-      continuationMarkers = markers
+      config.continuationMarkers = config.markers
 
       // use `lineComment` to finish out the continuation attempt.
-      // the markers established by `markers` will be used.
+      // the markers established by `config.markers` will be used.
       // success means this line is marked and continues the active comment.
       // failure means this line is not a marked or continued line.
       return effects.attempt(lineComment, ok, nok)(code)

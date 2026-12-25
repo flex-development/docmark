@@ -36,8 +36,6 @@ const lineComment: ContinuableConstruct = factoryLineComment({
    */
   skipComment(this: TokenizeContext): boolean {
     assert(this.parser.constructs.settings, 'expected parser settings')
-
-    // comment not allowed at the current position.
     return !!this.parser.skipComment
   }
 })
