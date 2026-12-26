@@ -1,7 +1,7 @@
 {
   "name": "@flex-development/docmark-util-types",
   "description": "core types and interfaces for docmark",
-  "version": "1.0.0-alpha.22",
+  "version": "1.0.0-alpha.23",
   "keywords": [
     "docmark",
     "types",

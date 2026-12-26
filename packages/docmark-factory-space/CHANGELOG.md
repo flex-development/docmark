@@ -1,3 +1,80 @@
+## [docmark-factory-space@1.0.0-alpha.23](https://github.com/flex-development/docmark/compare/docmark-factory-space@1.0.0-alpha.22...docmark-factory-space@1.0.0-alpha.23) (2026-12-25)
+
+### ⚠ BREAKING CHANGES
+
+- **docmark:** review
+- **factory-markers:** review
+- **util-types:** review
+- `mark` ecosystem updates
+
+### :package: Build
+
+- [[`da2f868`](https://github.com/flex-development/docmark/commit/da2f86889b211379914cbcb16a738729efd344a8)] improve monorepo build infrastructure
+- [[`b4d419f`](https://github.com/flex-development/docmark/commit/b4d419f9c6aed97f5ed6b72eaa820e09967f271d)] **deps-dev:** Bump @commitlint/cli from 21.2.3 to 21.2.4 in the commitlint group ([#416](https://github.com/flex-development/docmark/issues/416))
+- [[`0575967`](https://github.com/flex-development/docmark/commit/0575967f4bee6564cab13f42a6ad554ac297d50e)] **deps-dev:** Bump dprint from 0.63.0 to 0.64.0 ([#417](https://github.com/flex-development/docmark/issues/417))
+- [[`f82b66e`](https://github.com/flex-development/docmark/commit/f82b66e492c6af8c4a75b4188a6f2afb67836afc)] **deps-dev:** Bump dprint from 0.64.0 to 0.64.3 ([#426](https://github.com/flex-development/docmark/issues/426))
+- [[`5ef88f0`](https://github.com/flex-development/docmark/commit/5ef88f0fabfccb050e16f9dd5c70b0fcfdab8d79)] **deps-dev:** Bump happy-dom from 21.0.3 to 21.0.4 ([#427](https://github.com/flex-development/docmark/issues/427))
+- [[`27aea62`](https://github.com/flex-development/docmark/commit/27aea6257ca3b067b6daf3863ab9efdcae03a6f4)] **deps-dev:** Bump node-notifier from 11.0.0 to 12.0.0 ([#433](https://github.com/flex-development/docmark/issues/433))
+- [[`ca211a1`](https://github.com/flex-development/docmark/commit/ca211a1104cd44bde0e74234ab9ed62cccc07322)] **deps-dev:** Bump rolldown from 1.2.14 to 1.2.15 ([#428](https://github.com/flex-development/docmark/issues/428))
+- [[`ab48921`](https://github.com/flex-development/docmark/commit/ab489218d993623a3d047d3330047a262986e6d6)] **deps-dev:** Bump rolldown from 1.2.15 to 1.2.16 ([#434](https://github.com/flex-development/docmark/issues/434))
+- [[`dc6f77b`](https://github.com/flex-development/docmark/commit/dc6f77b43c6e58ee86f80db85238d3383ae7d634)] **deps-dev:** Bump rollup from 4.64.10 to 4.64.12 ([#421](https://github.com/flex-development/docmark/issues/421))
+- [[`d44a1d0`](https://github.com/flex-development/docmark/commit/d44a1d0880ee67e863716f4e92db9166de81182f)] **deps-dev:** Bump rollup from 4.64.12 to 4.65.0 ([#424](https://github.com/flex-development/docmark/issues/424))
+- [[`72cfcff`](https://github.com/flex-development/docmark/commit/72cfcff8c853ea16f2074b1e2678bbfa1ab912c5)] **deps-dev:** Bump rollup from 4.64.7 to 4.64.9 ([#415](https://github.com/flex-development/docmark/issues/415))
+- [[`1053cec`](https://github.com/flex-development/docmark/commit/1053cec9fd669b484e85ec1eee6972b943bc1761)] **deps-dev:** Bump rollup from 4.64.9 to 4.64.10 ([#418](https://github.com/flex-development/docmark/issues/418))
+- [[`3378f6c`](https://github.com/flex-development/docmark/commit/3378f6c735753f48877b4c374e65cdbe8a63603d)] **deps-dev:** Bump rollup from 4.65.0 to 4.65.1 ([#431](https://github.com/flex-development/docmark/issues/431))
+- [[`ae158e3`](https://github.com/flex-development/docmark/commit/ae158e3c105ec18e0136feff8a7cfdfdd63180f6)] **deps-dev:** Bump rollup from 4.65.1 to 4.66.0 ([#435](https://github.com/flex-development/docmark/issues/435))
+- [[`b33bce3`](https://github.com/flex-development/docmark/commit/b33bce3122d82f6cd58baa773423d5b0a9fcb2d3)] **deps-dev:** Bump rollup from 4.66.0 to 4.67.2 ([#437](https://github.com/flex-development/docmark/issues/437))
+- [[`ee61333`](https://github.com/flex-development/docmark/commit/ee613333c8aa65cba39d5bdce738ed900ebc5f34)] **deps-dev:** Bump rollup from 4.67.2 to 4.67.4 ([#439](https://github.com/flex-development/docmark/issues/439))
+- [[`ea4184c`](https://github.com/flex-development/docmark/commit/ea4184c9ea00cabd9785bde098383c407fee92ba)] **deps-dev:** Bump the vitest group with 3 updates ([#440](https://github.com/flex-development/docmark/issues/440))
+- [[`1a37c3c`](https://github.com/flex-development/docmark/commit/1a37c3cd37b18524107d5b1d8ff10c8f132bde45)] **deps-dev:** Bump vite from 8.3.4 to 8.3.5 ([#425](https://github.com/flex-development/docmark/issues/425))
+- [[`fad5f21`](https://github.com/flex-development/docmark/commit/fad5f2128eb6b49618ce6a9521234077bdeca0dc)] **deps:** Bump cross-spawn from 7.0.6 to 7.1.2 ([#448](https://github.com/flex-development/docmark/issues/448))
+- [[`b6970cf`](https://github.com/flex-development/docmark/commit/b6970cf4d05200f27e008b7c08333f469f808844)] **deps:** Bump es-toolkit from 1.52.0 to 1.54.0 ([#457](https://github.com/flex-development/docmark/issues/457))
+- [[`ba50913`](https://github.com/flex-development/docmark/commit/ba5091389ae320593397957de69c4ed1a3cab1bb)] **deps:** Bump fast-uri from 3.1.8 to 3.1.9 ([#430](https://github.com/flex-development/docmark/issues/430))
+- [[`5e4f4a9`](https://github.com/flex-development/docmark/commit/5e4f4a9f8ac3ae795ff1009bb84d5730387cf543)] **deps:** bump the mark group with 11 updates
+- [[`61c666f`](https://github.com/flex-development/docmark/commit/61c666f5f6f457eec8199f84e44ed9b93bd5cab4)] **deps:** Bump undici from 6.29.0 to 6.29.1 ([#429](https://github.com/flex-development/docmark/issues/429))
+- [[`ce41f6d`](https://github.com/flex-development/docmark/commit/ce41f6d89bc907023346d0a6f5de2482844e0312)] **yarn:** bump yarn from 4.18.0 to 4.18.1
+- [[`afe57fc`](https://github.com/flex-development/docmark/commit/afe57fc967e85aa40f969fc2ae07909145671088)] **yarn:** bump yarn from 4.18.1 to 4.19.0
+
+### :robot: Continuous Integration
+
+- [[`5f38b31`](https://github.com/flex-development/docmark/commit/5f38b31902092d9804b093fdd39921bf0add03b4)] **deps:** Bump actions/add-to-project from 2.0.0 to 2.0.1 ([#442](https://github.com/flex-development/docmark/issues/442))
+- [[`d78e595`](https://github.com/flex-development/docmark/commit/d78e59529cf3ec1bd80577b2a3160187940a80a0)] **deps:** Bump actions/create-github-app-token from 3.3.0 to 3.4.0 ([#445](https://github.com/flex-development/docmark/issues/445))
+- [[`3fdc821`](https://github.com/flex-development/docmark/commit/3fdc8217c76444d968cfe61b8a757e610286a289)] **deps:** bump actions/create-github-app-token from 3.4.0 to 3.5.0
+- [[`854131d`](https://github.com/flex-development/docmark/commit/854131dd55c1e209ba1a2cb1ed55166f7d05efe0)] **deps:** Bump actions/setup-node from 7.1.0 to 7.2.0 ([#450](https://github.com/flex-development/docmark/issues/450))
+- [[`2d108b0`](https://github.com/flex-development/docmark/commit/2d108b0ab355709bf00f8e9ef22938ca2745cb91)] **deps:** Bump crazy-max/ghaction-import-gpg from 7.0.0 to 7.1.0 ([#451](https://github.com/flex-development/docmark/issues/451))
+- [[`42d57b0`](https://github.com/flex-development/docmark/commit/42d57b08ffe2701168736ad4ba049d2f0cc9f08e)] **deps:** Bump dprint/check from 2.5 to 2.6 ([#441](https://github.com/flex-development/docmark/issues/441))
+- [[`266b24a`](https://github.com/flex-development/docmark/commit/266b24ae415d316a0a571be5448f7c7c33cbceaa)] **deps:** Bump dprint/check from 2.6 to 2.7 ([#449](https://github.com/flex-development/docmark/issues/449))
+- [[`0390d88`](https://github.com/flex-development/docmark/commit/0390d88311666daec12842874b7fcc0ce497d5cf)] **deps:** Bump streetsidesoftware/cspell-action from 9.2.0 to 9.3.0 ([#446](https://github.com/flex-development/docmark/issues/446))
+- [[`107e0b5`](https://github.com/flex-development/docmark/commit/107e0b5e4075b62474e29f9391f0d1a68337f6d9)] **deps:** Bump streetsidesoftware/cspell-action from 9.3.0 to 10.0.0 ([#453](https://github.com/flex-development/docmark/issues/453))
+- [[`bfeeebc`](https://github.com/flex-development/docmark/commit/bfeeebcff068ea420f0adc2bc4abf829c2c0fce5)] **workflows:** [`publish`] fix remove URL dependency resolution
+
+### :pencil: Documentation
+
+- [[`d39e483`](https://github.com/flex-development/docmark/commit/d39e483ba18c9b722d11b6a32297e6b4057a49fd)] review
+- [[`57c5254`](https://github.com/flex-development/docmark/commit/57c5254f18cde36b250b7e32ae23b96f31414014)] review contributing guide
+- [[`32a119f`](https://github.com/flex-development/docmark/commit/32a119f56146015b10a7664a2e266e0da1df472f)] **factory-identifier:** review
+- [[`67b8c41`](https://github.com/flex-development/docmark/commit/67b8c418f482c7a45234bbef2aa8dd0bf72f4a71)] **factory-space:** review
+- [[`cbc3582`](https://github.com/flex-development/docmark/commit/cbc3582ea31e0757876401ae7aac3d34b5257ff7)] **grammar:** review
+
+### :sparkles: Features
+
+- [[`8bd38ce`](https://github.com/flex-development/docmark/commit/8bd38cea1ef959740533eecd30a6e4087243656a)] **docmark:** `docmark`
+
+### :bug: Fixes
+
+- [[`ae66e19`](https://github.com/flex-development/docmark/commit/ae66e191bbf140d52971cf3ba08793b5c6bc3776)] **docmark:** `encoding` normalization
+
+### :mechanical_arm: Refactors
+
+- [[`829060f`](https://github.com/flex-development/docmark/commit/829060fcb972ed3bc123f58e55ce47f326f26642)] `mark` ecosystem updates
+- [[`0aa69b3`](https://github.com/flex-development/docmark/commit/0aa69b30e403ba73ef7c8eecb85b978abe7f7e3a)] **docmark:** review
+- [[`1528b15`](https://github.com/flex-development/docmark/commit/1528b15e0b9cfa7c7066c77f43bff2ad61ae16c9)] **factory-block:** review
+- [[`5858fdc`](https://github.com/flex-development/docmark/commit/5858fdc78c24d031ca9612eca8a8dc9432ba3562)] **factory-line:** review
+- [[`3e497f7`](https://github.com/flex-development/docmark/commit/3e497f7495ea3aca58bdff3ec0cba59d862c90a4)] **factory-markers:** review
+- [[`f10bef4`](https://github.com/flex-development/docmark/commit/f10bef4e5675cf45cc9e523d684c94d4ac438f52)] **util-subtokenize:** review
+- [[`61ffa43`](https://github.com/flex-development/docmark/commit/61ffa43338dd3c30ac37b8433e0870f4286be17c)] **util-symbol:** review
+- [[`d27c9b1`](https://github.com/flex-development/docmark/commit/d27c9b1e5c0b43383c8754b0bc14a33143a120b5)] **util-types:** review
+
 ## [docmark-factory-space@1.0.0-alpha.22](https://github.com/flex-development/docmark/compare/docmark-factory-space@1.0.0-alpha.21...docmark-factory-space@1.0.0-alpha.22) (2026-10-20)
 
 ### ⚠ BREAKING CHANGES
@@ -525,6 +602,7 @@
 ### :mechanical_arm: Refactors
 
 - [[`9fb08fa`](https://github.com/flex-development/docmark/commit/9fb08faeb588b258e94fa094eaa8b6320f5d4383)] api overhaul
+
 
 
 
