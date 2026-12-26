@@ -1,7 +1,7 @@
 {
   "name": "@flex-development/docmark-factory-markers",
   "description": "docmark factory to parse comment markers",
-  "version": "1.0.0-alpha.22",
+  "version": "1.0.0-alpha.23",
   "keywords": [
     "comment",
     "docmark",
@@ -50,8 +50,8 @@
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.mts",
   "dependencies": {
-    "@flex-development/docmark-util-symbol": "workspace:1.0.0-alpha.13",
-    "@flex-development/docmark-util-types": "workspace:1.0.0-alpha.22",
+    "@flex-development/docmark-util-symbol": "workspace:1.0.0-alpha.14",
+    "@flex-development/docmark-util-types": "workspace:1.0.0-alpha.23",
     "@flex-development/mark-factory-markers": "1.0.0-alpha.6"
   },
   "devDependencies": {

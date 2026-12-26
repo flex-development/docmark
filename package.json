@@ -1,7 +1,7 @@
 {
   "name": "docmark",
   "description": "extensible comment parser with markdown support, positional info, and concrete tokens",
-  "version": "1.0.0-alpha.33",
+  "version": "1.0.0-alpha.34",
   "keywords": [],
   "license": "BSD-3-Clause",
   "homepage": "https://github.com/flex-development/docmark",
