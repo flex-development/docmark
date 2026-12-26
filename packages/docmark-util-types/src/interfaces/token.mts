@@ -23,21 +23,55 @@ import type {
  * by `attention` (strong, emphasis) to signal whether the sequence can open
  * or close an attention run.
  *
+ * Certain fields (`contentType`, `next`, and `previous`) are used in many
+ * cases: linked tokens for subcontent.
  * Linked tokens are used because outer constructs are parsed first.\
  * For example:
  *
- * ```markdown
- * > *a
- *   b*.
+ * ```ts
+ * // > *a
+ * //   b*.
  * ```
  *
- * 1.  The block quote marker and the space after it is parsed first
- * 2.  The rest of the line is a `chunkFlow` token
- * 3.  The two spaces on the second line are a `linePrefix`
- * 4.  The rest of the line is another `chunkFlow` token
+ * Given a construct that recognizes line comment syntax,
+ * at the `comments` content level:
  *
- * The two `chunkFlow` tokens are linked together.
- * The chunks they span are then passed through the `flow` tokenizer.
+ * 1. The comment's opening markers and the space after them are parsed first
+ * 2. The rest of the line is a `chunkComment` token
+ * 3. The comment's continuation markers and the space after them are parsed
+ * 4. The rest of the continuation line is another `chunkComment` token
+ *
+ * The two `chunkComment` tokens are linked together
+ * and the chunks they span are passed through the `comment` tokenizer.\
+ * Then:
+ *
+ * 1. A `summary` is entered
+ * 2. A zero-width `summaryMarker` is entered and exited
+ * 3. The first line of normalized comment content is a `chunkMarkdown` token
+ * 4. The second line of normalized comment content
+ *    is another `chunkMarkdown` token
+ * 5. The `summary` is exited
+ *
+ * The two `chunkMarkdown` tokens are linked together
+ * and the chunks they span are passed through the `document` tokenizer.\
+ * Then:
+ *
+ * 1. The block quote marker and the space after it are parsed first
+ * 2. The rest of the line is a `chunkFlow` token
+ * 3. The two spaces on the second line are a `linePrefix`
+ * 4. The rest of the continuation line is another `chunkFlow` token
+ *
+ * The two `chunkFlow` tokens are linked together and the chunks they span are
+ * passed through the `flow` tokenizer.\
+ * Then:
+ *
+ * 1. The content is represented by `chunkContent` tokens
+ *    and passed through the `content` tokenizer
+ * 2. A paragraph is recognized
+ *    and its contents are represented by `chunkText` tokens
+ * 3. The chunks spanned by the `chunkText` tokens are passed
+ *    through the `text` tokenizer
+ * 4. The attention (emphasis) and data (“raw” characters) are finally parsed
  *
  * Sometimes tokens need more info.\
  * This interface can be augmented to register custom token fields.

@@ -188,6 +188,7 @@ Register the construct in a syntax extension:
 ```ts
 import { codes, constants } from '@flex-development/docmark-util-symbol'
 import type { NormalizedExtension } from '@flex-development/docmark-util-types'
+import blockComment from './block.comment.mts'
 
 /**
  * The syntax extension.
@@ -272,7 +273,8 @@ Options for creating a block comment construct (`interface`).
   the construct may be modified in place
 - `markers` ([`CreateMarkersPack`][create-markers-pack] | [`MarkersPack`][markers-pack])
   — the markers configuration, or a function that returns the configuration.\
-  factory functions are called with the current tokenization context when the comment opener is attempted
+  factory functions are called with the current tokenization context when the comment opener is attempted.\
+  block comment openers must contain at least two (`2`) character codes
 - `skipComment` ([`SkipComment`][skip-comment] | `null` | `undefined`, optional)
   — check whether block comment recognition should be skipped at the current position.\
   returning `true` causes the construct to fail before entering a `comment` token or consuming any character codes

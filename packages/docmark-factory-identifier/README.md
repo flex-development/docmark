@@ -72,8 +72,7 @@ In browsers with [`esm.sh`][esmsh]:
 
 ## Use
 
-Use the factory to define an identifier construct and register it as a type
-expression construct:
+Use the factory to define an identifier construct and register it as a type expression construct:
 
 ```ts
 import { parse, postprocess } from '@flex-development/docmark'
@@ -188,7 +187,7 @@ When `null`, the identifier is consumed without creating a token.
   — the failed tokenization state
 - `type` ([`TokenType`][token-type] | `null` | `undefined`, optional)
   — the token type to capture the identifier as.\
-  if `undefined`, defaults to [`tt.identifier`][docmark-util-symbol]
+  if `undefined`, defaults to [`tt.identifier`][tt]
 
 #### Returns
 
@@ -246,6 +245,8 @@ Support long term stability by [sponsoring Flex Development][sponsor].
 [state]: ../docmark-util-types/src/types/state.mts
 
 [token-type]: ../docmark-util-types/src/types/token-type.mts
+
+[tt]: ../docmark-util-symbol/src/tt.mts
 
 [typescript]: https://www.typescriptlang.org
 

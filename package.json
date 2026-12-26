@@ -1,6 +1,6 @@
 {
   "name": "docmark",
-  "description": "a comment parser ecosystem with support for markdown",
+  "description": "extensible comment parser with markdown support, positional info, and concrete tokens",
   "version": "1.0.0-alpha.33",
   "keywords": [],
   "license": "BSD-3-Clause",
@@ -52,7 +52,6 @@
     "fix:dedupe": "yarn dedupe --strategy=highest",
     "fix:format": "dprint fmt",
     "fix:lint": "yarn check:lint --cache --fix",
-    "minify:build": "esbuild packages/*/dist/**/*.mjs --allow-overwrite --minify --keep-names --outdir=packages --entry-names=\"[dir]/[name]\" --format=esm --out-extension:.js=.mjs --log-level=warning",
     "postinstall": "[ -f ./.git ] && [ -f ./node_modules/.bin/husky ] && chmod +x .husky/_/* && husky || exit 0",
     "prepack": "yarn build",
     "release": "bash ./scripts/release.sh",
@@ -106,7 +105,6 @@
     "devlop": "1.1.0",
     "dprint": "0.67.2",
     "editorconfig": "4.0.3",
-    "esbuild": "0.28.2",
     "eslint": "9.39.5",
     "growl": "1.10.5",
     "happy-dom": "21.0.4",

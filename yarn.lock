@@ -5533,7 +5533,6 @@ __metadata:
     devlop: "npm:1.1.0"
     dprint: "npm:0.67.2"
     editorconfig: "npm:4.0.3"
-    esbuild: "npm:0.28.2"
     eslint: "npm:9.39.5"
     growl: "npm:1.10.5"
     happy-dom: "npm:21.0.4"
@@ -6045,7 +6044,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"esbuild@npm:0.28.2, esbuild@npm:~0.28.0":
+"esbuild@npm:~0.28.0":
   version: 0.28.2
   resolution: "esbuild@npm:0.28.2"
   dependencies:

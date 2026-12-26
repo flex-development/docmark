@@ -86,6 +86,8 @@ interface Options {
    * Factory functions are called with the current tokenization context when the
    * comment opener is attempted.
    *
+   * Block comment openers must contain at least two (`2`) character codes.
+   *
    * @see {@linkcode CreateMarkersPack}
    * @see {@linkcode MarkersPack}
    */

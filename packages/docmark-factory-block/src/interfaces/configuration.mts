@@ -9,7 +9,7 @@ import type {
 } from '@flex-development/docmark-util-types'
 
 /**
- * Configuration for an active block comment.
+ * The active block comment configuration.
  *
  * @internal
  */
